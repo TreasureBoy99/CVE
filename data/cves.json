@@ -2,50 +2,381 @@
   "dataType": "CVE_RECORD",
   "dataVersion": "5.1",
   "cveMetadata": {
-    "total_count": 8,
-    "last_updated": "2026-12-16T17:28:52.272150",
+    "total_count": 55,
+    "last_updated": "2026-12-16T19:12:03.953693",
     "severity_distribution": {
-      "critical": 0,
-      "high": 1,
-      "medium": 0,
-      "low": 1,
-      "none": 6
+      "critical": 5,
+      "high": 24,
+      "medium": 19,
+      "low": 2,
+      "none": 5
     }
   },
   "cves": [
     {
-      "id": "CVE-2026-154340",
-      "publishedDate": "2026-12-16T17:19:01.873Z",
-      "lastModifiedDate": "2026-12-16T17:19:01.873Z",
-      "description": "In Allstar before 4.6, the Action policy could apply its rules in the wrong order, so a deny rule could be skipped. The comparator that sorts the rules (sortableRules.Less) returned true for any allow or require rule without comparing priorities. This breaks the ordering contract of Go's sort.Interface, so the sorted order depended on the order of rules in the configuration file instead of their documented priority. When a rule group mixes deny rules with allow or require rules across priority tiers, and a higher-priority deny rule is listed before a lower-priority allow rule, the allow rule is evaluated first and decides the result. Allstar then does not report or act on workflows that the deny rule was configured to block. Policies that use only deny rules, only allow rules, or a single priority tier are not affected.",
-      "severity": 3.1,
-      "fix_suggestion": "📦 受影响组件：ossf allstar\n🔓 漏洞类型：Incorrect Authorization, CWE-670, CWE-636 (CWE-863, CWE-670, CWE-636)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-145683",
+      "publishedDate": "2026-12-16T14:23:14.632Z",
+      "lastModifiedDate": "2026-12-16T19:09:34.690Z",
+      "description": "In transaction and statement pooling mode, PgBouncer before 1.26.2 can release a server connection back to the pool while its client is still forwarding a packet to it. The rest of that packet is then sent to whichever server connection next reuses the same slot, including one in another pool authenticated as a different user. An authenticated client can use this to execute SQL as another user, in another database.",
+      "severity": 9.9,
+      "fix_suggestion": "📦 受影响组件：n/a PgBouncer\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://github.com/ossf/allstar/security/advisories/GHSA-r4gf-cmfp-wq5c",
-          "type": "reference"
-        },
-        {
-          "url": "https://github.com/ossf/allstar/commit/34c405591615afaa945a0cba6350e5d2c712909a",
-          "type": "reference"
-        },
-        {
-          "url": "https://github.com/ossf/allstar/releases/tag/v4.6",
+          "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "ossf",
-          "product": "allstar",
-          "repo": "https://github.com/ossf/allstar",
-          "packageName": "github.com/ossf/allstar",
-          "collectionURL": "https://pkg.go.dev",
+          "defaultStatus": "unaffected",
+          "product": "PgBouncer",
+          "vendor": "n/a",
+          "versions": [
+            {
+              "lessThan": "1.26.2",
+              "version": "0",
+              "versionType": "semver",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Use After Free",
+        "Exposure of Data Element to Wrong Session"
+      ]
+    },
+    {
+      "id": "CVE-2026-152603",
+      "publishedDate": "2026-12-15T17:15:20.390Z",
+      "lastModifiedDate": "2026-12-16T19:07:27.733Z",
+      "description": "A vulnerability was detected in D-Link DIR-629 1.03.B01_CN. This issue affects the function pigwidgeoncgi_main of the file /htdocs/webinc/wand.php of the component WAND Protocol Handler. The manipulation of the argument service results in os command injection. The attack can be executed remotely. The exploit is now public and may be used.",
+      "severity": 9.9,
+      "fix_suggestion": "📦 受影响组件：D-Link DIR-629\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://vuldb.com/vuln/458287",
+          "type": "reference"
+        },
+        {
+          "url": "https://vuldb.com/vuln/458287/cti",
+          "type": "reference"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-152603",
+          "type": "reference"
+        },
+        {
+          "url": "https://vuldb.com/submit/1127900",
+          "type": "reference"
+        },
+        {
+          "url": "https://gist.github.com/H3rmesk1t/32e1127afb1d63cca71945c7fe98b853",
+          "type": "poc"
+        },
+        {
+          "url": "https://www.dlink.com/",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "D-Link",
+          "product": "DIR-629",
+          "versions": [
+            {
+              "version": "1.03.B01_CN",
+              "status": "affected"
+            }
+          ],
+          "cpes": [
+            "cpe:2.3:h:d-link:dir-629:*:*:*:*:*:*:*:*"
+          ],
+          "modules": [
+            "WAND Protocol Handler"
+          ]
+        }
+      ],
+      "problemType": [
+        "OS Command Injection",
+        "Command Injection"
+      ]
+    },
+    {
+      "id": "CVE-2026-121878",
+      "publishedDate": "2026-12-16T12:38:19.536Z",
+      "lastModifiedDate": "2026-12-16T19:10:20.741Z",
+      "description": "A vulnerability has been identified in SICAM FSI Manager (All versions < V1.5.0). Hard-Coded Credentials Authentication Bypass which could allow an unauthenticated remote attacker to execute arbitrary code",
+      "severity": 9.8,
+      "fix_suggestion": "📦 受影响组件：Siemens SICAM FSI Manager\n🔓 漏洞类型：CWE-798 (CWE-798)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-376555.html",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Siemens",
+          "product": "SICAM FSI Manager",
           "versions": [
             {
               "status": "affected",
               "version": "0",
-              "lessThan": "4.6",
+              "lessThan": "V1.5.0",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "unknown"
+        }
+      ],
+      "problemType": [
+        "CWE-798: Use of Hard-coded Credentials"
+      ],
+      "cwe_ids": [
+        "CWE-798"
+      ]
+    },
+    {
+      "id": "CVE-2026-154139",
+      "publishedDate": "2026-12-16T17:45:18.968Z",
+      "lastModifiedDate": "2026-12-16T19:03:08.568Z",
+      "description": "A vulnerability was identified in Tenda AC6 15.03.05.16. The impacted element is the function R7WebsSecurityHandler of the file /goform/ate of the component ATE Service. The manipulation leads to os command injection. The exploit is publicly available and might be used.",
+      "severity": 9.6,
+      "fix_suggestion": "📦 受影响组件：Tenda AC6\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://vuldb.com/vuln/459390",
+          "type": "reference"
+        },
+        {
+          "url": "https://vuldb.com/vuln/459390/cti",
+          "type": "reference"
+        },
+        {
+          "url": "https://vuldb.com/cve/CVE-2026-154139",
+          "type": "reference"
+        },
+        {
+          "url": "https://vuldb.com/submit/1129666",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/qwq-nm/CVE/tree/main/CVE17",
+          "type": "poc"
+        },
+        {
+          "url": "https://www.tenda.com.cn/",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Tenda",
+          "product": "AC6",
+          "versions": [
+            {
+              "version": "15.03.05.16",
+              "status": "affected"
+            }
+          ],
+          "cpes": [
+            "cpe:2.3:o:tenda:ac6_firmware:*:*:*:*:*:*:*:*"
+          ],
+          "modules": [
+            "ATE Service"
+          ]
+        }
+      ],
+      "problemType": [
+        "OS Command Injection",
+        "Command Injection"
+      ]
+    },
+    {
+      "id": "CVE-2026-145678",
+      "publishedDate": "2026-12-16T14:23:11.595Z",
+      "lastModifiedDate": "2026-12-16T19:09:37.579Z",
+      "description": "In PgBouncer 1.6.0 through 1.26.1, when auth_query returns a NULL password for a user, the string \"md5\" is stored as that user's password and accepted as valid. With the default auth_query, this applies to roles whose password has expired; with any auth_query, to roles without a password. An unauthenticated remote attacker who knows the name of such a role can log in as that role. This defeats the fix for CVE-2025-2291.",
+      "severity": 9.1,
+      "fix_suggestion": "📦 受影响组件：n/a PgBouncer\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "PgBouncer",
+          "vendor": "n/a",
+          "versions": [
+            {
+              "lessThan": "1.26.2",
+              "version": "1.6.0",
+              "versionType": "semver",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Improper Authentication",
+        "Insecure Default Variable Initialization"
+      ]
+    },
+    {
+      "id": "CVE-2026-140914",
+      "publishedDate": "2026-12-16T12:21:41.366Z",
+      "lastModifiedDate": "2026-12-16T19:10:23.428Z",
+      "description": "The open source AppScan Automation Framework utility contains an optional AppScan Enterprise Proxy component. If that component is installed as a Windows service, it defaults to using a hardcoded encryption key for storing ASE credentials.",
+      "severity": 8.8,
+      "fix_suggestion": "📦 受影响组件：HCL Software HCL AppScan Automation Framework\n🔓 漏洞类型：CWE-321 (CWE-321)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0135847",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "HCL Software",
+          "product": "HCL AppScan Automation Framework",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "version 1.0.0."
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-321 Use of Hard-coded Cryptographic Key"
+      ],
+      "cwe_ids": [
+        "CWE-321"
+      ]
+    },
+    {
+      "id": "CVE-2026-152628",
+      "publishedDate": "2026-12-15T15:47:29.690Z",
+      "lastModifiedDate": "2026-12-16T19:04:19.111Z",
+      "description": "Pangolin before 1.27.2 contains a server-side request forgery vulnerability that allows organization administrators to expose internal listeners through Traefik by creating local sites. Attackers can create an organization, target internal ports to reach the unauthenticated traefik-config route, and steal other organizations' routing data and AI gateway trust tokens.",
+      "severity": 8.5,
+      "fix_suggestion": "📦 受影响组件：fosrl pangolin\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/fosrl/pangolin/security/advisories/GHSA-jrw8-9wwj-v598",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/fosrl/pangolin/commit/8419370e5b60e48ccacfe5d91c56394361f6b1fe",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/fosrl/pangolin/commit/98e4824b18ae6295f666ee29b649490dfb5c2e18",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/fosrl/pangolin/releases/tag/1.27.2",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/fosrl/pangolin/blob/1.27.1/server/routers/site/createSite.ts#L29-L53",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/fosrl/pangolin/blob/1.27.1/server/routers/internal.ts#L26",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/pangolin-before-1.27.2-ssrf-via-local-site-targets-exposing-internal-api",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "fosrl",
+          "product": "pangolin",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "1.27.2",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:github/fosrl/pangolin",
+          "repo": "https://github.com/fosrl/pangolin"
+        }
+      ],
+      "problemType": [
+        "Server-Side Request Forgery (SSRF)"
+      ]
+    },
+    {
+      "id": "CVE-2026-145684",
+      "publishedDate": "2026-12-16T14:23:15.209Z",
+      "lastModifiedDate": "2026-12-16T19:09:31.839Z",
+      "description": "When a database is killed, using KILL or by removing it from the configuration and reloading, PgBouncer before 1.26.2 can leave a waiting client pointing to the freed pool. This leads to a use-after-free and a possible crash.",
+      "severity": 8.4,
+      "fix_suggestion": "📦 受影响组件：n/a PgBouncer\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "PgBouncer",
+          "vendor": "n/a",
+          "versions": [
+            {
+              "lessThan": "1.26.2",
+              "version": "0",
+              "versionType": "semver",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Use After Free"
+      ]
+    },
+    {
+      "id": "CVE-2026-125645",
+      "publishedDate": "2026-12-16T16:07:01.767Z",
+      "lastModifiedDate": "2026-12-16T19:08:18.470Z",
+      "description": "Reliance on reverse DNS resolution for a Security-Critical action vulnerability in Progress MOVEit Transfer.\n\nThis issue affects MOVEit Transfer: before 2025.1.8 and from 2026.0.0 before 2026.0.6.",
+      "severity": 8.1,
+      "fix_suggestion": "📦 受影响组件：Progress MOVEit Transfer\n🔓 漏洞类型：CWE-350 (CWE-350)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://community.progress.com/s/article/MOVEit-Transfer-Critical-Security-Bulletin---November-2026",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Progress",
+          "product": "MOVEit Transfer",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2025.1.8",
+              "versionType": "semver"
+            },
+            {
+              "status": "affected",
+              "version": "2026.0.0",
+              "lessThan": "2026.0.6",
               "versionType": "semver"
             }
           ],
@@ -53,44 +384,3283 @@
         }
       ],
       "problemType": [
-        "CWE-863 Incorrect Authorization",
-        "CWE-670 Always-Incorrect Control Flow Implementation",
-        "CWE-636 Not Failing Securely ('Failing Open')"
+        "CWE-350 Reliance on reverse DNS resolution for a Security-Critical action"
       ],
       "cwe_ids": [
-        "CWE-863",
-        "CWE-670",
-        "CWE-636"
+        "CWE-350"
       ]
     },
     {
-      "id": "CVE-2026-144189",
-      "publishedDate": "2026-12-16T17:20:26.339Z",
-      "lastModifiedDate": "2026-12-16T17:20:26.339Z",
-      "description": "Joomla Extension - phoca.cz - Missing authorization in save order tasks of the User Control Panel in Phoca Gallery extension 4.0.0-6.1.7 - The save order tasks for images and subcategories of the User Control Panel lacked login and ownership checks, allowing unauthenticated attackers to change the ordering of arbitrary images and categories if the User Control Panel is enabled.",
-      "severity": "8.5",
-      "fix_suggestion": "📦 受影响组件：phoca.cz Phoca Gallery extension for Joomla\n🔓 漏洞类型：Missing Authorization (CWE-862)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-125639",
+      "publishedDate": "2026-12-16T16:02:16.072Z",
+      "lastModifiedDate": "2026-12-16T19:08:27.000Z",
+      "description": "Improper validation of unsafe equivalence in input vulnerability in Progress MOVEit Transfer.\n\nThis issue affects MOVEit Transfer: before 2025.1.8 and from 2026.0.0 before 2026.0.6.",
+      "severity": 8.1,
+      "fix_suggestion": "📦 受影响组件：Progress MOVEit Transfer\n🔓 漏洞类型：CWE-276 (CWE-276)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://www.phoca.cz/phocagallery",
+          "url": "https://community.progress.com/s/article/MOVEit-Transfer-Critical-Security-Bulletin---November-2026",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Progress",
+          "product": "MOVEit Transfer",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2025.1.8",
+              "versionType": "semver"
+            },
+            {
+              "status": "affected",
+              "version": "2026.0.0",
+              "lessThan": "2026.0.6",
+              "versionType": "semver"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-276 Incorrect default permissions"
+      ],
+      "cwe_ids": [
+        "CWE-276"
+      ]
+    },
+    {
+      "id": "CVE-2026-152983",
+      "publishedDate": "2026-12-16T14:03:53.378Z",
+      "lastModifiedDate": "2026-12-16T19:09:40.280Z",
+      "description": "ARTEX-Ultra through commit e71b3b3 contains an information disclosure vulnerability that allows authenticated viewer or auditor users to read signing and credential-encryption keys stored in the workspace data directory. Attackers can download release-signing.key and secrets files via /api/workspace/download to sign trusted policy release packages and decrypt stored API keys and feed tokens.",
+      "severity": 8.1,
+      "fix_suggestion": "📦 受影响组件：markmini1234 ARTEX-Ultra\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/markmini1234/ARTEX-Ultra/pull/3",
           "type": "reference"
         },
         {
-          "url": "https://www.phoca.cz/news/1562-phoca-gallery-version-6-1-8-has-been-released",
+          "url": "https://github.com/markmini1234/ARTEX-Ultra/blob/e71b3b3cc66435c99a406b46b704ac3c57145401/server/manager.go#L403-L420",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/markmini1234/ARTEX-Ultra/blob/e71b3b3cc66435c99a406b46b704ac3c57145401/server/workspace.go#L41-L54",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/markmini1234/ARTEX-Ultra/blob/e71b3b3cc66435c99a406b46b704ac3c57145401/server/rbac.go#L55-L72",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/artex-ultra-through-commit-e71b3b3-key-disclosure-via-workspace-file-api",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "markmini1234",
+          "product": "ARTEX-Ultra",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThanOrEqual": "e71b3b3cc66435c99a406b46b704ac3c57145401",
+              "status": "affected",
+              "versionType": "git"
+            }
+          ],
+          "packageURL": "pkg:github/markmini1234/ARTEX-Ultra",
+          "repo": "https://github.com/markmini1234/ARTEX-Ultra"
+        }
+      ],
+      "problemType": [
+        "Files or Directories Accessible to External Parties"
+      ]
+    },
+    {
+      "id": "CVE-2026-152637",
+      "publishedDate": "2026-12-15T15:47:19.340Z",
+      "lastModifiedDate": "2026-12-16T19:03:24.492Z",
+      "description": "GoDoxy 0.35.2 before 0.35.3 contains an authentication bypass by spoofing vulnerability in the ForwardAuth middleware that allows attackers to pass forged identity headers upstream. Attackers can send underscore header spellings like Remote_User or X_Forwarded_For, which evade stripClientIdentity() filtering, to impersonate users on CGI and PHP backends.",
+      "severity": 8.1,
+      "fix_suggestion": "📦 受影响组件：yusing godoxy\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/yusing/godoxy/security/advisories/GHSA-vq9j-8r8f-p6g2",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/yusing/godoxy/commit/2c995f6d246114b6af9f126e02227ad2659c27bc",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/yusing/godoxy/releases/tag/v0.35.3",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/yusing/godoxy/blob/v0.35.2/internal/net/gphttp/middleware/forwardauth.go#L51-L65",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/yusing/godoxy/blob/v0.35.2/internal/net/gphttp/middleware/forwardauth.go#L100-L110",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/godoxy-before-0.35.3-authentication-bypass-via-underscore-headers-in-forwardauth",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "yusing",
+          "product": "godoxy",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0.35.2",
+              "lessThan": "0.35.3",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:golang/github.com/yusing/godoxy",
+          "repo": "https://github.com/yusing/godoxy"
+        }
+      ],
+      "problemType": [
+        "Authentication Bypass by Spoofing"
+      ]
+    },
+    {
+      "id": "CVE-2026-152213",
+      "publishedDate": "2026-12-15T16:05:41.170Z",
+      "lastModifiedDate": "2026-12-16T19:06:42.767Z",
+      "description": "Source review identified potential event interception in Kogito Serverless Operator. Tenant-supplied Knative broker namespace references can cause the controller to create Triggers in another namespace and route broker events to a tenant-controlled subscriber. A user able to create the applicable workflow or platform resources may therefore receive events outside their authorized scope.",
+      "severity": 7.7,
+      "fix_suggestion": "📦 受影响组件：Red Hat OpenShift Serverless\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-133354",
+          "type": "reference"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-152213",
+          "type": "reference"
+        },
+        {
+          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
+          "type": "reference"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2596807",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/logic-rhel9-operator",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        }
+      ],
+      "problemType": [
+        "Improper Privilege Management"
+      ]
+    },
+    {
+      "id": "CVE-2026-125641",
+      "publishedDate": "2026-12-16T16:02:01.962Z",
+      "lastModifiedDate": "2026-12-16T19:08:29.760Z",
+      "description": "Allocation of resources without limits or throttling vulnerability in Progress MOVEit Transfer.\n\nThis issue affects MOVEit Transfer: before 2025.1.8 and from 2026.0.0 before 2026.0.6.",
+      "severity": 7.5,
+      "fix_suggestion": "📦 受影响组件：Progress MOVEit Transfer\n🔓 漏洞类型：CWE-770 (CWE-770)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://community.progress.com/s/article/MOVEit-Transfer-Critical-Security-Bulletin---November-2026",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Progress",
+          "product": "MOVEit Transfer",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2025.1.8",
+              "versionType": "semver"
+            },
+            {
+              "status": "affected",
+              "version": "2026.0.0",
+              "lessThan": "2026.0.6",
+              "versionType": "semver"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-770 Allocation of resources without limits or throttling"
+      ],
+      "cwe_ids": [
+        "CWE-770"
+      ]
+    },
+    {
+      "id": "CVE-2026-125642",
+      "publishedDate": "2026-12-16T16:01:43.106Z",
+      "lastModifiedDate": "2026-12-16T19:08:32.844Z",
+      "description": "Improper Session Invalidation vulnerability in Progress MOVEit Transfer.\n\nThis issue affects MOVEit Transfer: before 2025.1.8 and from 2026.0.0 before 2026.0.6.",
+      "severity": 7.5,
+      "fix_suggestion": "📦 受影响组件：Progress MOVEit Transfer\n🔓 漏洞类型：CWE-1464 (CWE-1464)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://community.progress.com/s/article/MOVEit-Transfer-Critical-Security-Bulletin---November-2026",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Progress",
+          "product": "MOVEit Transfer",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2025.1.8",
+              "versionType": "semver"
+            },
+            {
+              "status": "affected",
+              "version": "2026.0.0",
+              "lessThan": "2026.0.6",
+              "versionType": "semver"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-1464 Improper Session Invalidation"
+      ],
+      "cwe_ids": [
+        "CWE-1464"
+      ]
+    },
+    {
+      "id": "CVE-2026-145686",
+      "publishedDate": "2026-12-16T14:23:16.367Z",
+      "lastModifiedDate": "2026-12-16T19:09:25.546Z",
+      "description": "An unauthenticated remote attacker can make PgBouncer before 1.26.2 unresponsive for all clients, or crash it, by sending an over-long clear-text password. This affects clear-text password authentication for users whose stored password is a SCRAM secret. The crash also requires max_packet_size to be raised above its default.",
+      "severity": 7.5,
+      "fix_suggestion": "📦 受影响组件：n/a PgBouncer\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
           "type": "reference"
         }
       ],
       "affected": [
         {
           "defaultStatus": "unaffected",
-          "product": "Phoca Gallery extension for Joomla",
-          "vendor": "phoca.cz",
+          "product": "PgBouncer",
+          "vendor": "n/a",
+          "versions": [
+            {
+              "lessThan": "1.26.2",
+              "version": "0",
+              "versionType": "semver",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Out-of-bounds Read",
+        "Uncontrolled Resource Consumption",
+        "Incorrect Conversion between Numeric Types"
+      ]
+    },
+    {
+      "id": "CVE-2026-154164",
+      "publishedDate": "2026-12-16T14:03:47.807Z",
+      "lastModifiedDate": "2026-12-16T19:09:43.604Z",
+      "description": "freeDiameter before 2.0.0 contains an uncontrolled recursion vulnerability in the grouped AVP dictionary parser in libfdproto/messages.c that allows unauthenticated attackers to crash the daemon. Attackers can send a Capabilities-Exchange-Request with deeply nested Grouped AVPs before peer validation to exhaust the thread stack and crash freeDiameterd.",
+      "severity": 7.5,
+      "fix_suggestion": "📦 受影响组件：freeDiameter freeDiameter\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/freeDiameter/freeDiameter/issues/88",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/freeDiameter/freeDiameter/commit/dbf94ea90d5303730b633afb8c1784a379ec5526",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/freeDiameter/freeDiameter/releases/tag/2.0.0",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/freeDiameter/freeDiameter/blob/1.6.0/libfdproto/messages.c#L2225-L2227",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/freeDiameter/freeDiameter/blob/1.6.0/libfdproto/messages.c#L2308-L2320",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/freeDiameter/freeDiameter/blob/1.6.0/libfdcore/server.c#L211-L222",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/freediameter-before-2.0.0-uncontrolled-recursion-via-nested-grouped-avps",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "freeDiameter",
+          "product": "freeDiameter",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "2.0.0",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:github/freeDiameter/freeDiameter",
+          "repo": "https://github.com/freeDiameter/freeDiameter"
+        }
+      ],
+      "problemType": [
+        "Uncontrolled Recursion"
+      ]
+    },
+    {
+      "id": "CVE-2026-147424",
+      "publishedDate": "2026-12-15T17:18:32.494Z",
+      "lastModifiedDate": "2026-12-16T19:08:18.899Z",
+      "description": "`UnpooledDirectByteBuf` and `UnpooledHeapByteBuf` in `netty-buffer` override the typed numeric accessors `setShort`, `setMedium`, `setInt` and `setLong`, their little-endian variants, and the matching getters. These overrides call only `ensureAccessible()`, which checks that the buffer has not been released, and skip the `checkIndex(index, size)` bounds check. An index outside the buffer's capacity is therefore not rejected with an `IndexOutOfBoundsException`.  On `UnpooledUnsafeDirectByteBuf`, the big-endian `_setXxx`/`_getXxx` helpers use unchecked native memory access, while the public little-endian accessors are inherited from `UnpooledDirectByteBuf`. Those inherited methods therefore dispatch to unchecked native reads and writes. An out-of-range index reads or writes past the buffer's native allocation. On heap buffers the JVM's array-bounds check still raises an exception, so the missing check there is a defense-in-depth gap rather than an exploitable condition.  The impact is out-of-bounds native memory read and write, which can corrupt adjacent memory. A JVM crash (SIGABRT) was observed, so denial of service is confirmed. Further exploitation, such as code execution, was not investigated. An application is exposed if it passes an index derived from untrusted input to any of the affected setters or getters on a non-pooled direct buffer.  Affected are users of `netty-buffer` who use non-pooled direct buffers, such as those from `Unpooled.directBuffer()` or `UnpooledByteBufAllocator`. The affected classes are `UnpooledDirectByteBuf` and `UnpooledUnsafeDirectByteBuf`. Pooled buffers, including those from the default `PooledByteBufAllocator`, use the checked `AbstractByteBuf` implementations and are not affected. The missing checks are present in the 4.1 and 4.2 branches. Native memory access was confirmed on 4.2. According to the advisory, the 4.1 code delegates to underlying accessors that perform their own bounds checks.  ---",
+      "severity": 7.5,
+      "fix_suggestion": "📦 受影响组件：Red Hat Exploit Intelligence\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-147424",
+          "type": "reference"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2593165",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/netty/netty/security/advisories/GHSA-qhw9-p586-v948",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Red Hat",
+          "product": "Exploit Intelligence",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "exploit-intelligence/agent-client-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:exploit_intelligence:0"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-ekb-dispatcher-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-ekb-receiver-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-eventing-integrations-aws-ddb-streams-source-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-eventing-integrations-aws-s3-sink-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-eventing-integrations-aws-s3-source-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-eventing-integrations-aws-sns-sink-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-eventing-integrations-aws-sqs-sink-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-eventing-integrations-aws-sqs-source-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-eventing-integrations-log-sink-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "OpenShift Serverless",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-serverless-1/kn-eventing-integrations-timer-source-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:serverless:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat AMQ Broker 7",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:amq_broker:7"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat AMQ Clients",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:amq_clients:2023"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat build of Apache Camel 4 for Quarkus 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:camel_quarkus:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat build of Apache Camel for Spring Boot 4",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:camel_spring_boot:4"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat build of Apicurio Registry 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:apicurio_registry:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat build of Debezium 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:debezium:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Build of Keycloak",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:build_keycloak:"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Build of Keycloak",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhbk/keycloak-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:build_keycloak:"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Build of Keycloak",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhbk/keycloak-rhel9-operator",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:build_keycloak:"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat build of Quarkus",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:quarkus:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Ceph Storage 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "libarrow",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:ceph_storage:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Data Grid 8",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "datagrid/datagrid-8-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:jboss_data_grid:8"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Data Grid 8",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:jboss_data_grid:8"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat JBoss Enterprise Application Platform 8",
+          "collectionURL": "https://access.redhat.com/jbossnetwork/restricted/listSoftware.html",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:jboss_enterprise_application_platform:8"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat JBoss Enterprise Application Platform Expansion Pack",
+          "collectionURL": "https://access.redhat.com/jbossnetwork/restricted/listSoftware.html",
+          "packageName": "netty-buffer",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:jbosseapxp"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Offline Knowledge Portal",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "offline-knowledge-portal/rhokp-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:offline_knowledge_portal:1"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI (RHOAI)",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhoai/odh-modelmesh-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI (RHOAI)",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhoai/odh-spark-operator-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI (RHOAI)",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhoai/odh-th-torch-cpu-py312-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI (RHOAI)",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhoai/odh-th-torch-cuda-py312-rhel9",
+          "defaultStatus": "unaffected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift AI (RHOAI)",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rhoai/odh-trustyai-service-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_ai"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Dev Spaces",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "devspaces/jetbrains-ide-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_devspaces:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Dev Spaces",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "devspaces/multicluster-redirector-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_devspaces:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Dev Spaces",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "devspaces/openvsx-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_devspaces:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Dev Spaces",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "devspaces/pluginregistry-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_devspaces:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat OpenShift Dev Spaces",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "devspaces/server-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:openshift_devspaces:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Satellite 6",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "candlepin",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:satellite:6"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "streams for Apache Kafka 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "amq-streams/bridge-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:amq_streams:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "streams for Apache Kafka 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "amq-streams/drain-cleaner-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:amq_streams:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "streams for Apache Kafka 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "amq-streams/kafka-41-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:amq_streams:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "streams for Apache Kafka 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "amq-streams/kafka-42-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:amq_streams:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "streams for Apache Kafka 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "amq-streams/proxy-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:amq_streams:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "streams for Apache Kafka 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "amq-streams/proxy-rhel9-operator",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:amq_streams:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "streams for Apache Kafka 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "amq-streams/strimzi-rhel9-operator",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:amq_streams:3"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "streams for Apache Kafka 3",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "netty-buffer",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:amq_streams:3"
+          ]
+        }
+      ],
+      "problemType": [
+        "Out-of-bounds Write"
+      ]
+    },
+    {
+      "id": "CVE-2026-125643",
+      "publishedDate": "2026-12-16T16:03:45.710Z",
+      "lastModifiedDate": "2026-12-16T19:08:24.246Z",
+      "description": "Improper certificate validation vulnerability in Progress MOVEit Transfer.\n\nThis issue affects MOVEit Transfer: before 2025.1.8 and from 2026.0.0 before 2026.0.6.",
+      "severity": 7.4,
+      "fix_suggestion": "📦 受影响组件：Progress MOVEit Transfer\n🔓 漏洞类型：CWE-295 (CWE-295)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://community.progress.com/s/article/MOVEit-Transfer-Critical-Security-Bulletin---November-2026",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Progress",
+          "product": "MOVEit Transfer",
           "versions": [
             {
               "status": "affected",
-              "version": "4.0.0-6.1.7"
+              "version": "0",
+              "lessThan": "2025.1.8",
+              "versionType": "semver"
+            },
+            {
+              "status": "affected",
+              "version": "2026.0.0",
+              "lessThan": "2026.0.6",
+              "versionType": "semver"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-295 Improper certificate validation"
+      ],
+      "cwe_ids": [
+        "CWE-295"
+      ]
+    },
+    {
+      "id": "CVE-2026-133222",
+      "publishedDate": "2026-12-15T16:01:42.551Z",
+      "lastModifiedDate": "2026-12-16T19:05:43.629Z",
+      "description": "A flaw was found in Keycloak. When an external identity provider is configured as link-only to connect accounts without allowing direct logins, Keycloak fails to enforce this restriction during token exchange and authorization requests. A client holding a valid external identity token can exploit this flaw to obtain access tokens for the linked account without completing the standard login procedure. This enables an attacker to bypass critical security controls, including Multi-Factor Authentication (MFA), and gain unauthorized access to user accounts.",
+      "severity": 7.4,
+      "fix_suggestion": "📦 受影响组件：Red Hat New Red Hat build of Keycloak 26.4.19\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:115616",
+          "type": "reference"
+        },
+        {
+          "url": "https://access.redhat.com/errata/RHSA-2026:115617",
+          "type": "reference"
+        },
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-133222",
+          "type": "reference"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2577131",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Red Hat",
+          "product": "New Red Hat build of Keycloak 26.4.19",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "defaultStatus": "unaffected",
+          "packageName": "keycloak-services",
+          "cpes": [
+            "cpe:/a:redhat:build_keycloak:26.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "New Red Hat build of Keycloak 26.4.19",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "defaultStatus": "unaffected",
+          "packageName": "rhbk/keycloak-rhel9",
+          "cpes": [
+            "cpe:/a:redhat:build_keycloak:26.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat build of Keycloak 26.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhbk/keycloak-operator-bundle",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "26.4.19-2",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:build_keycloak:26.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat build of Keycloak 26.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhbk/keycloak-rhel9",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "26.4-33",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:build_keycloak:26.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat build of Keycloak 26.4",
+          "collectionURL": "https://catalog.redhat.com/software/containers/",
+          "packageName": "rhbk/keycloak-rhel9-operator",
+          "defaultStatus": "affected",
+          "versions": [
+            {
+              "version": "26.4-34",
+              "lessThan": "*",
+              "versionType": "rpm",
+              "status": "unaffected"
+            }
+          ],
+          "cpes": [
+            "cpe:/a:redhat:build_keycloak:26.4::el9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Single Sign-On 7",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "keycloak-services",
+          "defaultStatus": "unknown",
+          "cpes": [
+            "cpe:/a:redhat:red_hat_single_sign_on:7"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Single Sign-On 7",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "rh-sso7-keycloak",
+          "defaultStatus": "unknown",
+          "cpes": [
+            "cpe:/a:redhat:red_hat_single_sign_on:7"
+          ]
+        }
+      ],
+      "problemType": [
+        "Unprotected Alternate Channel"
+      ]
+    },
+    {
+      "id": "CVE-2026-125644",
+      "publishedDate": "2026-12-16T16:05:47.829Z",
+      "lastModifiedDate": "2026-12-16T19:08:21.411Z",
+      "description": "Missing critical step in authentication vulnerability in Progress MOVEit Transfer.\n\nThis issue affects MOVEit Transfer: before 2025.1.8 and from 2026.0.0 before 2026.0.6.",
+      "severity": 7.1,
+      "fix_suggestion": "📦 受影响组件：Progress MOVEit Transfer\n🔓 漏洞类型：CWE-304 (CWE-304)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://community.progress.com/s/article/MOVEit-Transfer-Critical-Security-Bulletin---November-2026",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Progress",
+          "product": "MOVEit Transfer",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2025.1.8",
+              "versionType": "semver"
+            },
+            {
+              "status": "affected",
+              "version": "2026.0.0",
+              "lessThan": "2026.0.6",
+              "versionType": "semver"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-304 Missing critical step in authentication"
+      ],
+      "cwe_ids": [
+        "CWE-304"
+      ]
+    },
+    {
+      "id": "CVE-2026-152905",
+      "publishedDate": "2026-12-16T19:10:08.274Z",
+      "lastModifiedDate": "2026-12-16T19:10:08.274Z",
+      "description": "An omission in the list of command options that always require approval in Kiro CLI before 2.18.1 might allow an actor who controls input to the agent to run arbitrary commands as the local user without an approval prompt if the tar command has been trusted.\n\n\n\nTo remediate this issue, users should upgrade to version 2.18.1 or later.",
+      "severity": 7,
+      "fix_suggestion": "📦 受影响组件：Amazon Kiro CLI\n🔓 漏洞类型：CWE-184 (CWE-184)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://kiro.dev/changelog/cli/2-18/#patch-2-18-1",
+          "type": "reference"
+        },
+        {
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-221-aws/",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Amazon",
+          "product": "Kiro CLI",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2.18.1",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-184 Incomplete list of disallowed inputs"
+      ],
+      "cwe_ids": [
+        "CWE-184"
+      ]
+    },
+    {
+      "id": "CVE-2026-131527",
+      "publishedDate": "2026-12-16T16:22:36.469Z",
+      "lastModifiedDate": "2026-12-16T19:08:15.593Z",
+      "description": "A vulnerability in the remote access SSL VPN login process of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to hijack an in-progress login attempt by another user and successfully connect with no password.\r\n\r\nThis vulnerability is due to incorrect generation and validation of the login request. An attacker could exploit this vulnerability by generating a login request that refers to a previously staged remote access SSL VPN authentication handle. A successful exploit could allow the attacker to hijack the connection of another user without authentication.",
+      "severity": 6.8,
+      "fix_suggestion": "📦 受影响组件：Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Cisco",
+          "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software",
+          "versions": [
+            {
+              "version": "9.16.1",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.1.28",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.2",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.2.3",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.2.7",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.2.11",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.2.13",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.2.14",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.3.3",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.3",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.3.14",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.1",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.3.15",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.1.3",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.2",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.3.19",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.3.23",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.2.5",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.2.7",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.9",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.2.8",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.14",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.3",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.5",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.18",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.9",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.3.39",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.19",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.12",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.3.46",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.27",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.18",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.3.53",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.3.55",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.38",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.39",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.3.56",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.1",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.42",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.22",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.1.5",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.5",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.24",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.48",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.8",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.2",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.27",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.55",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.22",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.2.10",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.57",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.28",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.24",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.2.21",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.61",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.31",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.29",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.2.22",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.62",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.34",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.3",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.67",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.70",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.40",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.1.1",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.71",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.3.4",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.47",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.3.7",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.37",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.76",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.3.9",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.38",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.50",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.1.3",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.3.10",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.1.2",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.52",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.3.13",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.1.6",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.53",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.82",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.2",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.3.16",
+              "status": "affected"
+            },
+            {
+              "version": "9.19.1.42",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.57",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.84",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.3",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.3.20",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.2.4",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.7",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.2.9",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.13",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.7",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.2.13",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.66",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.10",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.19",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.85",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.2.14",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.67",
+              "status": "affected"
+            },
+            {
+              "version": "9.24.1",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.68",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.22",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.14",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.2.20",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.71",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.19",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.26",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.89",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.2.32",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.76",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.3",
+              "status": "affected"
+            },
+            {
+              "version": "9.24.1.5",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.22",
+              "status": "affected"
+            },
+            {
+              "version": "9.24.1.9",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.28",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.3.5",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.92",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.135",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.195",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.30",
+              "status": "affected"
+            },
+            {
+              "version": "9.24.1.155",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.32",
+              "status": "affected"
+            },
+            {
+              "version": "9.24.1.11",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.34",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.82",
+              "status": "affected"
+            },
+            {
+              "version": "9.24.10",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.235",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.49",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.3.26",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.103",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.94",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.47",
+              "status": "affected"
+            },
+            {
+              "version": "9.24.1.26",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.95",
+              "status": "affected"
+            },
+            {
+              "version": "9.16.4.104",
+              "status": "affected"
+            },
+            {
+              "version": "9.18.4.96",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.50",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.3.200",
+              "status": "affected"
+            },
+            {
+              "version": "9.23.1.48",
+              "status": "affected"
+            },
+            {
+              "version": "9.24.1.27",
+              "status": "affected"
+            },
+            {
+              "version": "9.24.10.1",
+              "status": "affected"
+            },
+            {
+              "version": "9.20.4.52",
+              "status": "affected"
+            },
+            {
+              "version": "9.22.3.48",
+              "status": "affected"
+            }
+          ],
+          "defaultStatus": "unknown"
+        },
+        {
+          "vendor": "Cisco",
+          "product": "Cisco Secure Firewall Threat Defense (FTD) Software",
+          "versions": [
+            {
+              "version": "7.0.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.0.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.1.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.2.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.3",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.0.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.4",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.5",
+              "status": "affected"
+            },
+            {
+              "version": "7.3.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.3",
+              "status": "affected"
+            },
+            {
+              "version": "7.3.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.4",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.6",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.5",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.4.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.3.1.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.6.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.5.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.6",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.6.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.1.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.7",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.5.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.3.1.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.8",
+              "status": "affected"
+            },
+            {
+              "version": "7.6.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.8.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.6.3",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.2.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.9",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.7",
+              "status": "affected"
+            },
+            {
+              "version": "7.7.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.2.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.10",
+              "status": "affected"
+            },
+            {
+              "version": "7.6.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.2.3",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.8",
+              "status": "affected"
+            },
+            {
+              "version": "7.6.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.7.10",
+              "status": "affected"
+            },
+            {
+              "version": "7.7.11",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.8.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.6.2.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.7.10.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.2.4",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.10.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.3",
+              "status": "affected"
+            },
+            {
+              "version": "7.6.4",
+              "status": "affected"
+            },
+            {
+              "version": "10.0.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.4",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.9",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.11",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.7",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.8",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.12",
+              "status": "affected"
+            },
+            {
+              "version": "7.6.6",
+              "status": "affected"
+            },
+            {
+              "version": "7.7.13",
+              "status": "affected"
+            },
+            {
+              "version": "10.0.2",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.10",
+              "status": "affected"
+            },
+            {
+              "version": "10.1.0",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.9",
+              "status": "affected"
+            },
+            {
+              "version": "7.6.7",
+              "status": "affected"
+            },
+            {
+              "version": "7.2.13",
+              "status": "affected"
+            },
+            {
+              "version": "10.0.3",
+              "status": "affected"
+            },
+            {
+              "version": "7.0.11",
+              "status": "affected"
+            },
+            {
+              "version": "10.1.1",
+              "status": "affected"
+            },
+            {
+              "version": "7.7.14",
+              "status": "affected"
+            },
+            {
+              "version": "7.6.10",
+              "status": "affected"
+            },
+            {
+              "version": "7.4.12",
+              "status": "affected"
+            }
+          ],
+          "defaultStatus": "unknown"
+        }
+      ],
+      "problemType": [
+        "Insecure Security Identifier Mechanism"
+      ]
+    },
+    {
+      "id": "CVE-2026-152685",
+      "publishedDate": "2026-12-16T13:18:01.842Z",
+      "lastModifiedDate": "2026-12-16T19:10:15.393Z",
+      "description": "A flaw was found in the LokiStack gateway (observatorium/api). The gateway's label enforcement does not correctly handle negative LogQL matchers (!=, !~) on the namespace label, and separately enforces the authorized namespace selector against the request URL only, not the POST body. A user or service account with log-viewer access scoped to a single namespace (via the standard cluster-logging-application-view RoleBinding) can craft a request that is authorized for their own namespace but is forwarded to Loki in a form that returns logs for all other namespaces. This allows an authorized low-privilege user to read application log data belonging to other namespaces/tenants, including any secrets or credentials present in those logs.",
+      "severity": 6.5,
+      "fix_suggestion": "📦 受影响组件：Red Hat Logging Subsystem for Red Hat OpenShift\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-152685",
+          "type": "reference"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2600493",
+          "type": "reference"
+        },
+        {
+          "url": "https://redhat.atlassian.net/browse/PSIRTSUPT-32959",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Red Hat",
+          "product": "Logging Subsystem for Red Hat OpenShift",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "openshift-logging/lokistack-gateway-rhel9",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:logging:6"
+          ]
+        }
+      ],
+      "problemType": [
+        "Incorrect Authorization"
+      ]
+    },
+    {
+      "id": "CVE-2026-137201",
+      "publishedDate": "2026-12-15T18:05:49.252Z",
+      "lastModifiedDate": "2026-12-16T19:10:12.854Z",
+      "description": "node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,000 characters. These measurements depend on the runtime and hardware; 16,000 characters is not a guaranteed safe cutoff. Applications that only process trusted ranges, or enforce a sufficiently small range-length limit before parsing, are not exposed to this attack. The fixes in versions 5.7.3, 6.3.2, and 7.8.6 replace the affected regex-based comparator whitespace normalization with a scanner. The existing exported regular expressions are unchanged. As a workaround, reject untrusted range strings that exceed an application-appropriate length limit before calling any range-parsing API. For applications that only need short ranges, a limit of 256 characters is one option. Choose a limit that accommodates legitimate inputs; do not truncate ranges, because truncation can change their meaning.",
+      "severity": 6.2,
+      "fix_suggestion": "📦 受影响组件：npm node-semver\n🔓 漏洞类型：Uncontrolled Resource Consumption, CWE-770 (CWE-400, CWE-770)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/npm/node-semver/security/advisories/GHSA-rfgr-cjwv-66j6",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/pull/918",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/pull/925",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/npm/node-semver/pull/927",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "npm",
+          "product": "node-semver",
+          "versions": [
+            {
+              "version": "< 5.7.3",
+              "status": "affected"
+            },
+            {
+              "version": ">= 6.0.0, < 6.3.2",
+              "status": "affected"
+            },
+            {
+              "version": ">= 7.0.0, < 7.8.6",
+              "status": "affected"
             }
           ]
+        }
+      ],
+      "problemType": [
+        "CWE-400: Uncontrolled Resource Consumption",
+        "CWE-770: Allocation of Resources Without Limits or Throttling"
+      ],
+      "cwe_ids": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "ghsa_id": "GHSA-rfgr-cjwv-66j6"
+    },
+    {
+      "id": "CVE-2026-154177",
+      "publishedDate": "2026-12-16T14:03:32.321Z",
+      "lastModifiedDate": "2026-12-16T19:09:54.100Z",
+      "description": "FeinCMS before 26.12.1 contains an open redirect vulnerability in translation_set_language() that allows unauthenticated attackers to redirect users by abusing unvalidated request.get_full_path() targets. Attackers can send victims links containing an encoded %2F path under a page prefix, causing the language redirect to send browsers to attacker-controlled hosts.",
+      "severity": 6.1,
+      "fix_suggestion": "📦 受影响组件：feincms feincms\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/feincms/feincms/issues/755",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/feincms/feincms/commit/980a90c82d4dceaedd587e2ef197e95cab5c0e9d",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/feincms/feincms/blob/v26.12.1/CHANGELOG.rst",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/feincms/feincms/blob/v26.10.1/feincms/extensions/translations.py#L82-L92",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/feincms-before-26.12.1-open-redirect-via-translations-extension-language-redirect",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "feincms",
+          "product": "feincms",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "26.12.1",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:pypi/feincms",
+          "repo": "https://github.com/feincms/feincms"
+        }
+      ],
+      "problemType": [
+        "URL Redirection to Untrusted Site ('Open Redirect')"
+      ]
+    },
+    {
+      "id": "CVE-2026-152624",
+      "publishedDate": "2026-12-15T15:47:34.415Z",
+      "lastModifiedDate": "2026-12-16T19:04:59.474Z",
+      "description": "RustyFiles before 1.1.6 contains a time-of-check time-of-use symlink following vulnerability in rf-archive editing code that allows local attackers to overwrite victim-writable files. Attackers with write access to an archive's directory can plant a symlink at the predictable .part path during archive edits, causing rewrite_zip() to truncate and overwrite the target.",
+      "severity": 6,
+      "fix_suggestion": "📦 受影响组件：gelenmedya rustyfiles\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/gelenmedya/rustyfiles/security/advisories/GHSA-cpwj-5mfr-c9v8",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/gelenmedya/rustyfiles/commit/ebd3d795d296b2b72e03a1f197eef4b44c8f9296",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.1.6",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/gelenmedya/rustyfiles/blob/v1.1.5/crates/rf-archive/src/edit.rs#L283-L383",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/rustyfiles-before-1.1.6-symlink-following-via-raced-part-file",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "gelenmedya",
+          "product": "rustyfiles",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "1.1.6",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:github/gelenmedya/rustyfiles",
+          "repo": "https://github.com/gelenmedya/rustyfiles"
+        }
+      ],
+      "problemType": [
+        "Time-of-check Time-of-use (TOCTOU) Race Condition"
+      ]
+    },
+    {
+      "id": "CVE-2026-145687",
+      "publishedDate": "2026-12-16T14:23:16.934Z",
+      "lastModifiedDate": "2026-12-16T19:09:22.923Z",
+      "description": "With log_connections enabled (the default), an unauthenticated remote attacker can make PgBouncer 1.23.0 through 1.26.1 read freed memory, and possibly crash, by sending a large StartupMessage with a too-long user name.",
+      "severity": 5.9,
+      "fix_suggestion": "📦 受影响组件：n/a PgBouncer\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "PgBouncer",
+          "vendor": "n/a",
+          "versions": [
+            {
+              "lessThan": "1.26.2",
+              "version": "1.23.0",
+              "versionType": "semver",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Use After Free"
+      ]
+    },
+    {
+      "id": "CVE-2026-145685",
+      "publishedDate": "2026-12-16T14:23:15.763Z",
+      "lastModifiedDate": "2026-12-16T19:09:28.374Z",
+      "description": "The fix for CVE-2026-6665 in PgBouncer 1.25.2 was incomplete. A malicious PostgreSQL server that sends a SCRAM server-first-message with a long nonce can still cause a stack buffer overflow of up to 45 bytes in PgBouncer 1.25.2 through 1.26.1.",
+      "severity": 5.9,
+      "fix_suggestion": "📦 受影响组件：n/a PgBouncer\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "PgBouncer",
+          "vendor": "n/a",
+          "versions": [
+            {
+              "lessThan": "1.26.2",
+              "version": "1.25.2",
+              "versionType": "semver",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Stack-based Buffer Overflow",
+        "Out-of-bounds Write"
+      ]
+    },
+    {
+      "id": "CVE-2026-154173",
+      "publishedDate": "2026-12-16T14:03:36.856Z",
+      "lastModifiedDate": "2026-12-16T19:09:50.983Z",
+      "description": "xyOps before 1.1.21 contains an authorization bypass vulnerability in the api_delete_job_file handler that allows authenticated users to delete other users' files by referencing their storage keys. Attackers with run_jobs and delete_jobs privileges can start a job whose input.files lists another user's file path, then call delete_job_file to permanently delete it.",
+      "severity": 5.4,
+      "fix_suggestion": "📦 受影响组件：pixlcore xyOps\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/pixlcore/xyops/commit/51e291aeded42133b78519bd0599d9932cf0be88",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/pixlcore/xyops/releases/tag/v1.1.21",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/pixlcore/xyops/blob/v1.1.20/lib/api/file.js#L137-L190",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/pixlcore/xyops/blob/v1.1.20/lib/api/events.js#L1461-L1471",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/xyops-before-1.1.21-authorization-bypass-via-delete-job-file-input-file-path",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "pixlcore",
+          "product": "xyOps",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "1.1.21",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:github/pixlcore/xyops",
+          "repo": "https://github.com/pixlcore/xyops"
+        }
+      ],
+      "problemType": [
+        "Authorization Bypass Through User-Controlled Key"
+      ]
+    },
+    {
+      "id": "CVE-2026-67163",
+      "publishedDate": "2026-12-16T13:06:49.039Z",
+      "lastModifiedDate": "2026-12-16T19:10:18.077Z",
+      "description": "HCL BigFix Remote Control Server (versions 10.1.0.0630 and lower) is affected by a CSV Injection vulnerability, which could allow an authenticated attacker to inject malicious content into exported CSV files, enabling its execution when the file is opened by another user in a spreadsheet application.",
+      "severity": 5.4,
+      "fix_suggestion": "📦 受影响组件：HCL Software BigFix Remote Control\n🔓 漏洞类型：CWE-1236 (CWE-1236)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0135614",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "HCL Software",
+          "product": "BigFix Remote Control",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "10.1 FP6 (10.1.0.0630) and earlier"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-1236 Improper Neutralization of Formula Elements in a CSV File"
+      ],
+      "cwe_ids": [
+        "CWE-1236"
+      ]
+    },
+    {
+      "id": "CVE-2026-152642",
+      "publishedDate": "2026-12-15T15:47:14.770Z",
+      "lastModifiedDate": "2026-12-16T19:02:38.976Z",
+      "description": "Contao 5.7.0 before 5.7.19 and 6.0.0 before 6.0.9 contains an incorrect authorization vulnerability in the DC_Table copy() method that allows back end users to copy pages outside their page mounts. Restricted editors can copy source pages and child pages via the children parameter without permission checks, obtaining editable copies of protected page trees and content.",
+      "severity": 5.4,
+      "fix_suggestion": "📦 受影响组件：Contao Contao\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/contao/contao/security/advisories/GHSA-fj86-px8h-j53h",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/contao/contao/commit/71ca95a9f9c4dda33e44ffef587b6666708edfb3",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/contao/contao/commit/e97182c01f558640a81bcdbf8361a53de62dd7e9",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/contao/contao/releases/tag/5.7.19",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/contao/contao/releases/tag/6.0.9",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/contao/contao/blob/5.7.18/core-bundle/contao/drivers/DC_Table.php#L1033-L1046",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/contao-5.7.0-before-5.7.19-and-6.0.0-before-6.0.9-incorrect-authorization-via-page-copy",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Contao",
+          "product": "Contao",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "5.7.0",
+              "lessThan": "5.7.19",
+              "status": "affected",
+              "versionType": "semver"
+            },
+            {
+              "version": "6.0.0-RC1",
+              "lessThan": "6.0.9",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:composer/contao/core-bundle",
+          "repo": "https://github.com/contao/contao"
+        }
+      ],
+      "problemType": [
+        "Incorrect Authorization"
+      ]
+    },
+    {
+      "id": "CVE-2026-154200",
+      "publishedDate": "2026-12-16T14:03:20.557Z",
+      "lastModifiedDate": "2026-12-16T19:09:59.883Z",
+      "description": "venomous-maker Grav before 1.19.3 contains an SMTP command injection vulnerability in SmtpClient.send() in lib/net/smtp.grav that fails to reject carriage return or line feed characters in envelope addresses. Attackers supplying addresses passed to EmailMessage.from(), to(), cc() or bcc() can inject SMTP commands into MAIL FROM and RCPT TO lines to add recipients or send forged messages.",
+      "severity": 5.3,
+      "fix_suggestion": "📦 受影响组件：venomous-maker Grav\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/venomous-maker/Grav/issues/3",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/venomous-maker/Grav/commit/8407e70f33f560341d72cbbfb17c3095b3917faa",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/venomous-maker/Grav/releases/tag/v1.19.3",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/venomous-maker/Grav/blob/v1.19.2/lib/net/smtp.grav#L105-L109",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/venomous-maker/Grav/blob/v1.19.2/lib/net/smtp.grav#L244-L250",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/venomous-maker-grav-before-1.19.3-smtp-command-injection-via-smtpclient-envelope-addresses",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "venomous-maker",
+          "product": "Grav",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "1.19.3",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:github/venomous-maker/Grav",
+          "repo": "https://github.com/venomous-maker/Grav"
+        }
+      ],
+      "problemType": [
+        "Improper Neutralization of CRLF Sequences ('CRLF Injection')"
+      ]
+    },
+    {
+      "id": "CVE-2026-152310",
+      "publishedDate": "2026-12-16T12:17:11.281Z",
+      "lastModifiedDate": "2026-12-16T19:10:26.124Z",
+      "description": "Missing Authorization vulnerability in EventPrime EventPrime eventprime-event-calendar-management allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects EventPrime: from n/a before 4.4.1.1.",
+      "severity": 5.3,
+      "fix_suggestion": "📦 受影响组件：EventPrime EventPrime\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/eventprime-event-calendar-management/vulnerability/wordpress-eventprime-plugin-4-4-1-1-broken-access-control-vulnerability-2?_s_id=cve",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "EventPrime",
+          "product": "EventPrime",
+          "packageName": "eventprime-event-calendar-management",
+          "collectionURL": "https://wordpress.org/plugins",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "versionType": "custom",
+              "status": "affected",
+              "lessThan": "4.4.1.1",
+              "changes": [
+                {
+                  "at": "4.4.1.1",
+                  "status": "unaffected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Missing Authorization"
+      ]
+    },
+    {
+      "id": "CVE-2026-152810",
+      "publishedDate": "2026-12-15T17:35:49.403Z",
+      "lastModifiedDate": "2026-12-16T19:09:17.777Z",
+      "description": "Soulteary webhook before 7.4.4 contains a fail-open trigger-rule evaluation flaw that allows unauthenticated attackers to execute hooks protected by negated match rules by omitting the referenced parameter. Because NotRule.Evaluate() inverts the missing-parameter result to true and evaluateTriggerRules() treats ParameterNodeError as non-fatal, attackers can omit payload fields, query values or headers to run the configured command.",
+      "severity": 5.3,
+      "fix_suggestion": "📦 受影响组件：soulteary webhook\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/soulteary/webhook/security/advisories/GHSA-3336-6636-4h25",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/soulteary/webhook/commit/7778b3bbd2190b1e4e60da513359bc41ce8d65fb",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/soulteary/webhook/releases/tag/7.4.4",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/soulteary/webhook/blob/7.4.3/internal/hook/hook.go#L1059-L1064",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/soulteary/webhook/blob/7.4.3/internal/server/server.go#L386-L400",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/soulteary-webhook-before-7.4.4-trigger-rule-bypass-via-missing-parameter-in-not-rule",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "soulteary",
+          "product": "webhook",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "7.4.4",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:golang/github.com/soulteary/webhook",
+          "repo": "https://github.com/soulteary/webhook"
+        }
+      ],
+      "problemType": [
+        "Not Failing Securely ('Failing Open')"
+      ]
+    },
+    {
+      "id": "CVE-2026-154182",
+      "publishedDate": "2026-12-16T14:03:26.711Z",
+      "lastModifiedDate": "2026-12-16T19:09:57.034Z",
+      "description": "PickMall lilishop before 5.0.2 contains an insecure direct object reference vulnerability in the PUT /store/order/order/{orderSn}/sellerRemark endpoint of OrderStoreController. Authenticated sellers can supply another store's order number, bypassing missing OperationalJudgment store ownership checks, to overwrite that store's seller remarks.",
+      "severity": 4.3,
+      "fix_suggestion": "📦 受影响组件：PickMall lilishop\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/lilishop/lilishop/issues/152",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/lilishop/lilishop/commit/c53a6f2cd441d3c57a3d481f60df533502841686",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/lilishop/lilishop/blob/v4.4/seller-api/src/main/java/cn/lili/controller/order/OrderStoreController.java#L257-L260",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/lilishop/lilishop/blob/v4.4/framework/src/main/java/cn/lili/modules/order/order/serviceimpl/OrderServiceImpl.java#L914-L919",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/pickmall-lilishop-before-5.0.2-idor-via-seller-sellerremark-endpoint",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "PickMall",
+          "product": "lilishop",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "5.0.2",
+              "status": "affected",
+              "versionType": "custom"
+            }
+          ],
+          "packageURL": "pkg:github/lilishop/lilishop",
+          "repo": "https://github.com/lilishop/lilishop"
+        }
+      ],
+      "problemType": [
+        "Authorization Bypass Through User-Controlled Key"
+      ]
+    },
+    {
+      "id": "CVE-2026-132090",
+      "publishedDate": "2026-12-16T13:45:22.789Z",
+      "lastModifiedDate": "2026-12-16T19:10:06.376Z",
+      "description": "In Grafana Enterprise Logs, a user whose token is restricted by a label-based access control (LBAC) policy could read log patterns, label names and values, structured metadata fields and log volumes for streams outside their policy (incorrect authorization).",
+      "severity": 4.3,
+      "fix_suggestion": "📦 受影响组件：Grafana Enterprise Logs (GEL)\n🔓 漏洞类型：Incorrect Authorization (CWE-863)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://grafana.com/security/security-advisories/cve-2026-132090",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "defaultStatus": "unaffected",
+          "product": "Enterprise Logs (GEL)",
+          "vendor": "Grafana",
+          "versions": [
+            {
+              "lessThanOrEqual": "3.6.20",
+              "status": "affected",
+              "version": "0",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "CWE-863"
+      ],
+      "cwe_ids": [
+        "CWE-863"
+      ]
+    },
+    {
+      "id": "CVE-2026-154168",
+      "publishedDate": "2026-12-16T14:03:42.989Z",
+      "lastModifiedDate": "2026-12-16T19:09:47.528Z",
+      "description": "ProcessWire before 3.0.261 contains a prototype pollution vulnerability in the bundled jQuery Layout library that allows attackers to modify JavaScript object prototypes via crafted layout state cookies. Attackers able to plant a cookie for the admin origin can supply __proto__ keys processed by loadCookie and transformData to disrupt JavaScript execution in administrators' admin interface.",
+      "severity": 4.2,
+      "fix_suggestion": "📦 受影响组件：ProcessWire ProcessWire\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/processwire/processwire/security/advisories/GHSA-p4w5-5c93-x4v8",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/processwire/processwire/commit/716b11dce6d8a7579ebaf22061fe42b0d1927c79",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/processwire/processwire/commit/2dad2e3cc7de5e98cc58433b88d958135232f95d",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/processwire/processwire/blob/3.0.260/wire/modules/AdminTheme/AdminThemeUikit/layout/source/stable/jquery.layout.js#L889-L916",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/processwire/processwire/blob/3.0.260/wire/modules/AdminTheme/AdminThemeUikit/layout/source/stable/plugins/jquery.layout.state.js#L197-L215",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/processwire-before-3.0.261-prototype-pollution-via-jquery-layout-state-cookie",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "ProcessWire",
+          "product": "ProcessWire",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "3.0.261",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ],
+          "packageURL": "pkg:composer/processwire/processwire",
+          "repo": "https://github.com/processwire/processwire"
+        }
+      ],
+      "problemType": [
+        "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+      ]
+    },
+    {
+      "id": "CVE-2026-154198",
+      "publishedDate": "2026-12-16T17:59:07.235Z",
+      "lastModifiedDate": "2026-12-16T19:01:35.649Z",
+      "description": "A flaw was found in cryptsetup. An attacker with write access to a raw Linux Unified Key Setup (LUKS) header can tamper with cipher configuration fields to bypass encryption validation checks. When a user subsequently unlocks the storage volume or adds a key slot, cryptsetup fails to enforce proper encryption, resulting in sensitive data disclosure through unencrypted key storage or plaintext writes.",
+      "severity": 4,
+      "fix_suggestion": "📦 受影响组件：Red Hat Red Hat Enterprise Linux 10\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://access.redhat.com/security/cve/CVE-2026-154198",
+          "type": "reference"
+        },
+        {
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2600591",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 10",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "cryptsetup",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:10"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 7",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "cryptsetup",
+          "defaultStatus": "unknown",
+          "cpes": [
+            "cpe:/o:redhat:rhel_els:7"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 8",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "cryptsetup",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:8"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Enterprise Linux 9",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "cryptsetup",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/o:redhat:enterprise_linux:9"
+          ]
+        },
+        {
+          "vendor": "Red Hat",
+          "product": "Red Hat Hardened Images",
+          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+          "packageName": "cryptsetup",
+          "defaultStatus": "affected",
+          "cpes": [
+            "cpe:/a:redhat:hummingbird:1"
+          ]
+        }
+      ],
+      "problemType": [
+        "Cleartext Storage of Sensitive Information"
+      ]
+    },
+    {
+      "id": "CVE-2026-152646",
+      "publishedDate": "2026-12-15T15:47:10.197Z",
+      "lastModifiedDate": "2026-12-16T19:01:49.571Z",
+      "description": "Avahi through 0.9-rc5 contains an improper verification of communication channel source vulnerability in avahi-core/wide-area.c that allows remote attackers to inject records into the wide-area cache. Attackers can send forged responses matching transaction IDs of completed or timed-out lookups, which handle_packet() accepts without sender or question checks, poisoning wide-area service discovery results.",
+      "severity": 3.7,
+      "fix_suggestion": "📦 受影响组件：avahi avahi\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/avahi/avahi/issues/1041",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/avahi/avahi/blob/v0.9-rc5/avahi-core/wide-area.c#L201-L210",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/avahi/avahi/blob/v0.9-rc5/avahi-core/wide-area.c#L558-L560",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/avahi/avahi/blob/v0.9-rc5/avahi-core/wide-area.c#L600-L615",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/avahi-through-0.9-rc5-cache-poisoning-via-stale-wide-area-dns-sd-lookups",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "avahi",
+          "product": "avahi",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThanOrEqual": "0.9-rc5",
+              "status": "affected",
+              "versionType": "custom"
+            }
+          ],
+          "packageURL": "pkg:github/avahi/avahi",
+          "repo": "https://github.com/avahi/avahi"
+        }
+      ],
+      "problemType": [
+        "Improper Verification of Source of a Communication Channel"
+      ]
+    },
+    {
+      "id": "CVE-2026-107974",
+      "publishedDate": "2026-12-16T12:00:00.257Z",
+      "lastModifiedDate": "2026-12-16T19:10:29.674Z",
+      "description": "The L3 support web interface tool on the BigFix OSD Bare Metal Server in HCL BigFix OS Deployment and Bare Metal Imaging (version 117 and lower) is affected by a Lack of Rate Limiting vulnerability in its Group Creation functionality, which could allow a high-privileged attacker to perform unrestricted resource creation, potentially affecting availability.",
+      "severity": 2.4,
+      "fix_suggestion": "📦 受影响组件：HCL Software BigFix OSD\n🔓 漏洞类型：CWE-770 (CWE-770)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0135752",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "HCL Software",
+          "product": "BigFix OSD",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "version 117 and earlier"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-770 Allocation of Resources Without Limits or Throttling"
+      ],
+      "cwe_ids": [
+        "CWE-770"
+      ]
+    },
+    {
+      "id": "CVE-2026-86569",
+      "publishedDate": "2026-12-16T15:44:21.771Z",
+      "lastModifiedDate": "2026-12-16T19:08:35.500Z",
+      "description": "A vulnerability in Microchip eCos, Microchip VSC6810 CEServices, Microchip VSC6812 WebStaX, Microchip VSC6813 SMBStaX, Microchip VSC6815 IStaX, Microchip VSC6816 SMBStaX, Microchip SC6817 IStaX, Microchip VSC6818 CEServices, and Microchip VSC6819 WebStaX allows Query System for Information.\n\nThis issue affects eCos: through 3.66; VSC6810 CEServices: before 2026.09; VSC6812 WebStaX: before 2026.09; VSC6813 SMBStaX: before 2026.09; VSC6815 IStaX: before 2026.09; VSC6816 SMBStaX: before 2026.09; SC6817 IStaX: before 2026.09; VSC6818 CEServices: before 2026.09; VSC6819 WebStaX: before 2026.09.",
+      "severity": "N/A",
+      "fix_suggestion": "📦 受影响组件：Microchip eCos\n🔓 漏洞类型：CWE-121 (CWE-121)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://www.microchip.com/en-us/solutions/technologies/embedded-security/how-to-report-potential-product-security-vulnerabilities/ecos-sdk-unauthenticated-stack-based-buffer-overflow-in-url-parameter",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Microchip",
+          "product": "eCos",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThanOrEqual": "3.66",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "affected"
+        },
+        {
+          "vendor": "Microchip",
+          "product": "VSC6810 CEServices",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2026.09",
+              "versionType": "date"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        },
+        {
+          "vendor": "Microchip",
+          "product": "VSC6812 WebStaX",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2026.09",
+              "versionType": "date"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        },
+        {
+          "vendor": "Microchip",
+          "product": "VSC6813 SMBStaX",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2026.09",
+              "versionType": "date"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        },
+        {
+          "vendor": "Microchip",
+          "product": "VSC6815 IStaX",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2026.09",
+              "versionType": "date"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        },
+        {
+          "vendor": "Microchip",
+          "product": "VSC6816 SMBStaX",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2026.09",
+              "versionType": "date"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        },
+        {
+          "vendor": "Microchip",
+          "product": "SC6817 IStaX",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2026.09",
+              "versionType": "date"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        },
+        {
+          "vendor": "Microchip",
+          "product": "VSC6818 CEServices",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2026.09",
+              "versionType": "date"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        },
+        {
+          "vendor": "Microchip",
+          "product": "VSC6819 WebStaX",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "2026.09",
+              "versionType": "date"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-121"
+      ],
+      "cwe_ids": [
+        "CWE-121"
+      ]
+    },
+    {
+      "id": "CVE-2026-122035",
+      "publishedDate": "2026-12-16T15:32:09.512Z",
+      "lastModifiedDate": "2026-12-16T19:08:39.175Z",
+      "description": "Incorrect authorization in Kong Mesh on Kubernetes allows a user who can create a policy in one namespace to apply it to workloads in another namespace in the same zone without access to that namespace.",
+      "severity": "8.5",
+      "fix_suggestion": "📦 受影响组件：Kong Inc. Kong Mesh\n🔓 漏洞类型：Incorrect Authorization (CWE-863)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://developer.konghq.com/mesh/changelog/",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Kong Inc.",
+          "product": "Kong Mesh",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "2.14.0",
+              "lessThan": "2.14.4",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.13.0",
+              "lessThan": "2.13.11",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.11.0",
+              "lessThan": "2.11.19",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-863 Incorrect Authorization"
+      ],
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "cvss_severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-122036",
+      "publishedDate": "2026-12-16T15:27:05.843Z",
+      "lastModifiedDate": "2026-12-16T19:08:42.940Z",
+      "description": "Stored cross-site scripting in the control-plane GUI resource viewer of Kong Mesh allows a policy author to run script with an administrator's API access when an administrator opens a crafted link.",
+      "severity": "5.5",
+      "fix_suggestion": "📦 受影响组件：Kong Inc. Kong Mesh\n🔓 漏洞类型：Cross-site Scripting (XSS) (CWE-79)\n📊 官方评级：MEDIUM (CVSS 5.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://developer.konghq.com/mesh/changelog/",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Kong Inc.",
+          "product": "Kong Mesh",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "3.0.0",
+              "lessThan": "3.0.1",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.14.0",
+              "lessThan": "2.14.7",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.13.0",
+              "lessThan": "2.13.12",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.11.0",
+              "lessThan": "2.11.20",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-79 Improper Neutralization of Input During Web Page Generation (Cross-site Scripting)"
+      ],
+      "cwe_ids": [
+        "CWE-79"
+      ],
+      "cvss_severity": "MEDIUM"
+    },
+    {
+      "id": "CVE-2026-122034",
+      "publishedDate": "2026-12-16T15:23:06.748Z",
+      "lastModifiedDate": "2026-12-16T19:08:49.404Z",
+      "description": "Server-side request forgery in the dataplane Envoy admin inspection of Kong Mesh allows a party that controls a connected dataplane to obtain the control plane's bootstrap administrator token.",
+      "severity": "8.5",
+      "fix_suggestion": "📦 受影响组件：Kong Inc. Kong Mesh\n🔓 漏洞类型：Server-Side Request Forgery (SSRF), CWE-288 (CWE-918, CWE-288)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://developer.konghq.com/mesh/changelog/",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Kong Inc.",
+          "product": "Kong Mesh",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "3.0.0",
+              "lessThan": "3.0.1",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.14.0",
+              "lessThan": "2.14.7",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.13.0",
+              "lessThan": "2.13.12",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.11.0",
+              "lessThan": "2.11.20",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-918 Server-Side Request Forgery",
+        "CWE-288 Authentication Bypass Using an Alternate Path or Channel"
+      ],
+      "cwe_ids": [
+        "CWE-918",
+        "CWE-288"
+      ],
+      "cvss_severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-154255",
+      "publishedDate": "2026-12-16T15:22:49.778Z",
+      "lastModifiedDate": "2026-12-16T19:08:55.619Z",
+      "description": "XWiki Platform is a generic wiki platform.\n\n\n\nIt's possible for an attacker to perform a remote code execution by editing the title of Help.SupportPanel.Content. The vulnerability is actually located in the XWiki Velocity macro #panelheader: Help.SupportPanel.Content is one known entry point, but it's possible that the vulnerability could be exploited in other pages coming from extensions or custom code. The vulnerability exists since the introduction of the Velocity macro in XWiki 1.3M2.\n\n\n\nThe vulnerability has been patched in XWiki 18.5.0RC1, 18.4.1, 17.10.10 and 16.10.18.\n\n\n\nA vulnerable instance can be patched manually by editing the Velocity template macros.vm with the change provided in  the referenced commit https://github.com/xwiki/xwiki-platform/commit/0f12a2d4ee7ec047047919b9d30268839d0bee30 . Another possible workaround is to protect only Help.SupportPanel.Content by editing Help.SupportPanel.WebHome to escape the call to $xwiki.getDocument('Help.SupportPanel.Content').translatedDocument.title, but note that it will only protect this entry point: the vulnerability will still exist.",
+      "severity": "N/A",
+      "fix_suggestion": "📦 受影响组件：xwiki xwiki-platform\n🔓 漏洞类型：CWE-95 (CWE-95)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-m3hg-mfhx-c88j",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/xwiki/xwiki-platform/commit/0f12a2d4ee7ec047047919b9d30268839d0bee30",
+          "type": "reference"
+        },
+        {
+          "url": "https://jira.xwiki.org/browse/XWIKI-24377",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "xwiki",
+          "product": "xwiki-platform",
+          "collectionURL": "https://nexus.xwiki.org/nexus/content/groups/public",
+          "packageName": "org.xwiki.platform:xwiki-platform-web-templates",
+          "repo": "https://github.com/xwiki/xwiki-platform",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "1.3-milestone-2",
+              "lessThan": "16.10.18",
+              "versionType": "maven"
+            },
+            {
+              "status": "affected",
+              "version": "17.0.0-rc-1",
+              "lessThan": "17.10.10",
+              "versionType": "maven"
+            },
+            {
+              "status": "affected",
+              "version": "18.0.0-rc-1",
+              "lessThan": "18.4.1",
+              "versionType": "maven"
+            }
+          ],
+          "defaultStatus": "unaffected",
+          "packageURL": "pkg:maven/org.xwiki.platform/xwiki-platform-web-templates"
+        }
+      ],
+      "problemType": [
+        "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"
+      ],
+      "cwe_ids": [
+        "CWE-95"
+      ]
+    },
+    {
+      "id": "CVE-2026-122002",
+      "publishedDate": "2026-12-16T15:19:14.759Z",
+      "lastModifiedDate": "2026-12-16T19:08:59.226Z",
+      "description": "Missing authorization in the global control plane of Kong Mesh allows a client that can open a KDS connection to install an API token signing key and issue administrator tokens for that control plane.",
+      "severity": "8.5",
+      "fix_suggestion": "📦 受影响组件：Kong Inc. Kong Mesh\n🔓 漏洞类型：Missing Authorization (CWE-862)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://developer.konghq.com/mesh/changelog/",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Kong Inc.",
+          "product": "Kong Mesh",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "2.14.0",
+              "lessThan": "2.14.7",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.13.0",
+              "lessThan": "2.13.12",
+              "versionType": "custom"
+            },
+            {
+              "status": "affected",
+              "version": "2.11.0",
+              "lessThan": "2.11.20",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "unaffected"
         }
       ],
       "problemType": [
@@ -102,213 +3672,586 @@
       "cvss_severity": "HIGH"
     },
     {
-      "id": "CVE-2026-153160",
-      "publishedDate": "2026-12-15T23:07:14.290Z",
-      "lastModifiedDate": "2026-12-16T17:23:17.227Z",
-      "description": "Uninitialized resource in Skia in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to obtain cross-origin data via a crafted HTML page. (Chromium security severity: Medium)",
-      "severity": "N/A",
-      "fix_suggestion": "📦 受影响组件：Google Chrome\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-115499",
+      "publishedDate": "2026-12-16T15:10:55.585Z",
+      "lastModifiedDate": "2026-12-16T19:09:05.151Z",
+      "description": "An Argument Injection and Server-Side Request Forgery (SSRF) vulnerability in the command execution tools in Google Cloud Google Cloud CLI remote MCP server versions prior to 2026-10-09 on Google Cloud Platform allows an authenticated remote attacker to access internal endpoints and execute arbitrary code inside the execution sandbox using disallowed command-line flags.\n\n\nThis vulnerability was patched on 09 October 2026, and no customer action is needed.",
+      "severity": "8.5",
+      "fix_suggestion": "📦 受影响组件：Google Cloud Google Cloud CLI remote MCP server\n🔓 漏洞类型：Server-Side Request Forgery (SSRF), Argument Injection (CWE-918, CWE-88)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
-          "type": "reference"
-        },
-        {
-          "url": "https://issues.chromium.org/issues/587060387",
+          "url": "https://docs.cloud.google.com/sdk/docs/release-notes",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "Google",
-          "product": "Chrome",
+          "vendor": "Google Cloud",
+          "product": "Google Cloud CLI remote MCP server",
           "versions": [
             {
-              "version": "159.0.8154.107",
               "status": "affected",
-              "lessThan": "159.0.8154.107",
-              "versionType": "custom"
+              "version": "0",
+              "lessThan": "2026-10-09",
+              "versionType": "date"
             }
-          ]
+          ],
+          "defaultStatus": "unaffected"
         }
       ],
       "problemType": [
-        "Uninitialized resource"
+        "CWE-918 Server-Side Request Forgery (SSRF)",
+        "CWE-88 Improper Neutralization of Argument Delimiters in a Command ('Argument Injection')"
+      ],
+      "cwe_ids": [
+        "CWE-918",
+        "CWE-88"
+      ],
+      "cvss_severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-142108",
+      "publishedDate": "2026-12-16T14:57:37.782Z",
+      "lastModifiedDate": "2026-12-16T19:09:08.450Z",
+      "description": "Improper certificate validation in the LDAP authentication of M-Files Server before versions 26.12.18044.8, 26.8 LTS SR2, 26.2 LTS SR3, 25.8 LTS SR6 allows an attacker in a privileged network position to capture user credentials.",
+      "severity": "N/A",
+      "fix_suggestion": "📦 受影响组件：M-Files Corporation M-Files Server\n🔓 漏洞类型：CWE-297 (CWE-297)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://empower.m-files.com/security-advisories/CVE-2026-142108",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "M-Files Corporation",
+          "product": "M-Files Server",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "26.12.18044.8",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "26.8.16330.11",
+              "lessThanOrEqual": "26.8.16330.*",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "26.2.15718.13",
+              "lessThanOrEqual": "26.2.15718.*",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "25.8.15085.26",
+              "lessThanOrEqual": "25.8.15085.*",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-297 Improper Validation of Certificate with Host Mismatch"
+      ],
+      "cwe_ids": [
+        "CWE-297"
       ]
     },
     {
-      "id": "CVE-2026-153254",
-      "publishedDate": "2026-12-15T23:07:13.982Z",
-      "lastModifiedDate": "2026-12-16T17:23:30.165Z",
-      "description": "Origin validation error in Downloads in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to obtain cross-origin data via a crafted HTML page. (Chromium security severity: Medium)",
-      "severity": "N/A",
-      "fix_suggestion": "📦 受影响组件：Google Chrome\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-142110",
+      "publishedDate": "2026-12-16T14:56:35.990Z",
+      "lastModifiedDate": "2026-12-16T19:09:11.108Z",
+      "description": "Server-side request forgery (SSRF) vulnerability in the PDF conversion feature of M-Files Server before versions 26.12.18044.8, 26.8 LTS SR2, 26.2 LTS SR3, 25.8 LTS SR6 allows an authenticated user to cause the server to access resources on the server's file system or network.",
+      "severity": "8.5",
+      "fix_suggestion": "📦 受影响组件：M-Files Corporation M-Files Server\n🔓 漏洞类型：Server-Side Request Forgery (SSRF) (CWE-918)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
-          "type": "reference"
-        },
-        {
-          "url": "https://issues.chromium.org/issues/574520172",
+          "url": "https://empower.m-files.com/security-advisories/CVE-2026-142110",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "Google",
-          "product": "Chrome",
+          "vendor": "M-Files Corporation",
+          "product": "M-Files Server",
           "versions": [
             {
-              "version": "159.0.8154.107",
               "status": "affected",
-              "lessThan": "159.0.8154.107",
+              "version": "0",
+              "lessThan": "26.12.18044.8",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "26.8.16330.11",
+              "lessThanOrEqual": "26.8.16330.*",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "26.2.15718.13",
+              "lessThanOrEqual": "26.2.15718.*",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "25.8.15085.26",
+              "lessThanOrEqual": "25.8.15085.*",
               "versionType": "custom"
             }
-          ]
+          ],
+          "defaultStatus": "unaffected"
         }
       ],
       "problemType": [
-        "Origin validation error"
+        "CWE-918 Server-Side Request Forgery"
+      ],
+      "cwe_ids": [
+        "CWE-918"
+      ],
+      "cvss_severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-142109",
+      "publishedDate": "2026-12-16T14:56:15.666Z",
+      "lastModifiedDate": "2026-12-16T19:09:13.811Z",
+      "description": "Improper access control in a local service component of M-Files Server before versions 26.12.18044.8, 26.8 LTS SR2 allows a local authenticated user to read contents of files they do not have access to.",
+      "severity": "N/A",
+      "fix_suggestion": "📦 受影响组件：M-Files Corporation M-Files Server\n🔓 漏洞类型：CWE-732 (CWE-732)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://empower.m-files.com/security-advisories/CVE-2026-142109",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "M-Files Corporation",
+          "product": "M-Files Server",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "0",
+              "lessThan": "26.12.18044.8",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "26.8.16330.11",
+              "lessThanOrEqual": "26.8.16330.*",
+              "versionType": "custom"
+            }
+          ],
+          "defaultStatus": "unaffected"
+        }
+      ],
+      "problemType": [
+        "CWE-732 Incorrect Permission Assignment for Critical Resource"
+      ],
+      "cwe_ids": [
+        "CWE-732"
       ]
     },
     {
-      "id": "CVE-2026-153246",
-      "publishedDate": "2026-12-15T23:07:13.785Z",
-      "lastModifiedDate": "2026-12-16T17:19:39.007Z",
-      "description": "Privilege elevation in Sandbox in Google Chrome on on Mac prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to obtain sensitive information via a crafted HTML page. (Chromium security severity: Medium)",
-      "severity": "N/A",
-      "fix_suggestion": "📦 受影响组件：Google Chrome\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-135892",
+      "publishedDate": "2026-12-16T14:54:30.406Z",
+      "lastModifiedDate": "2026-12-16T19:09:16.758Z",
+      "description": "Missing authorization in M-Files Server before versions 26.12.18044.8, 26.8 LTS SR2, 26.2 LTS SR3, 25.8 LTS SR6 allows an authenticated vault user to obtain sensitive vault configuration data.",
+      "severity": "8.5",
+      "fix_suggestion": "📦 受影响组件：M-Files Corporation M-Files Server\n🔓 漏洞类型：Missing Authorization (CWE-862)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
-          "type": "reference"
-        },
-        {
-          "url": "https://issues.chromium.org/issues/562398047",
+          "url": "https://empower.m-files.com/security-advisories/CVE-2026-135892",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "Google",
-          "product": "Chrome",
+          "vendor": "M-Files Corporation",
+          "product": "M-Files Server",
           "versions": [
             {
-              "version": "159.0.8154.107",
               "status": "affected",
-              "lessThan": "159.0.8154.107",
+              "version": "0",
+              "lessThan": "26.12.18044.8",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "26.8.16330.11",
+              "lessThanOrEqual": "26.8.16330.*",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "26.2.15718.13",
+              "lessThanOrEqual": "26.2.15718.*",
+              "versionType": "custom"
+            },
+            {
+              "status": "unaffected",
+              "version": "25.8.15085.26",
+              "lessThanOrEqual": "25.8.15085.*",
               "versionType": "custom"
             }
-          ]
+          ],
+          "defaultStatus": "unaffected"
         }
       ],
       "problemType": [
-        "Privilege elevation"
-      ]
+        "CWE-862 Missing Authorization"
+      ],
+      "cwe_ids": [
+        "CWE-862"
+      ],
+      "cvss_severity": "HIGH"
     },
     {
-      "id": "CVE-2026-153106",
-      "publishedDate": "2026-12-15T23:06:58.867Z",
-      "lastModifiedDate": "2026-12-16T17:22:37.772Z",
-      "description": "Confused deputy in Mobile in Google Chrome on on Android prior to 159.0.8154.107 allowed a local attacker to obtain sensitive information via a co-installed app. (Chromium security severity: High)",
-      "severity": "N/A",
-      "fix_suggestion": "📦 受影响组件：Google Chrome\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-154230",
+      "publishedDate": "2026-12-16T14:33:15.302Z",
+      "lastModifiedDate": "2026-12-16T19:09:19.736Z",
+      "description": "XWiki Platform is a generic wiki platform. A vulnerability existed in both the user profile page and the standard macros used to display the vertical menu of the user profile, allowing an attacker with edit rights to perform a remote code execution attack. The vulnerability existed since XWiki 5.2-milestone-1 in the standard macros, but the attack vector through the user profile extension point exists only since XWiki 12.2.\n\n\n\nThe vulnerability has been patched in XWiki 16.10.18, 17.10.10, 18.4.1 and 18.5.0RC1.\n\n\n\nIt is possible to work around this vulnerability by editing the XWikiUserSheet page to prevent any usage of the org.xwiki.plaftorm.user.profile.menu extension point. Another possibility is to apply the changes of commit  a50af16741c91df4e677d8468c01964df97c4172 https://github.com/xwiki/xwiki-platform/commit/a50af16741c91df4e677d8468c01964df97c4172  to both the Velocity templates and the XWikiUserSheet page of the instance.",
+      "severity": "8.5",
+      "fix_suggestion": "📦 受影响组件：xwiki xwiki-platform\n🔓 漏洞类型：Code Injection (CWE-94)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+          "url": "https://github.com/xwiki/xwiki-platform/security/advisories/GHSA-567x-69v7-wpwg",
           "type": "reference"
         },
         {
-          "url": "https://issues.chromium.org/issues/586074650",
+          "url": "https://github.com/xwiki/xwiki-platform/commit/a50af16741c91df4e677d8468c01964df97c4172",
+          "type": "reference"
+        },
+        {
+          "url": "https://jira.xwiki.org/browse/XWIKI-24407",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "Google",
-          "product": "Chrome",
+          "vendor": "xwiki",
+          "product": "xwiki-platform",
+          "collectionURL": "https://nexus.xwiki.org/nexus/content/groups/public",
+          "packageName": "org.xwiki.platform:xwiki-platform-user-profile-ui",
+          "repo": "https://github.com/xwiki/xwiki-platform",
           "versions": [
             {
-              "version": "159.0.8154.107",
               "status": "affected",
-              "lessThan": "159.0.8154.107",
-              "versionType": "custom"
+              "version": "5.2-milestone-1",
+              "lessThan": "16.10.18",
+              "versionType": "maven"
+            },
+            {
+              "status": "affected",
+              "version": "17.0.0-rc-1",
+              "lessThan": "17.10.10",
+              "versionType": "maven"
+            },
+            {
+              "status": "affected",
+              "version": "18.0.0-rc-1",
+              "lessThan": "18.4.1",
+              "versionType": "maven"
             }
-          ]
+          ],
+          "defaultStatus": "unaffected",
+          "packageURL": "pkg:maven/org.xwiki.platform/xwiki-platform-user-profile-ui"
+        },
+        {
+          "vendor": "xwiki",
+          "product": "xwiki-platform",
+          "collectionURL": "https://nexus.xwiki.org/nexus/content/groups/public",
+          "packageName": "org.xwiki.platform:xwiki-platform-web-templates",
+          "repo": "https://github.com/xwiki/xwiki-platform",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "5.2-milestone-1",
+              "lessThan": "16.10.18",
+              "versionType": "maven"
+            },
+            {
+              "status": "affected",
+              "version": "17.0.0-rc-1",
+              "lessThan": "17.10.10",
+              "versionType": "maven"
+            },
+            {
+              "status": "affected",
+              "version": "18.0.0-rc-1",
+              "lessThan": "18.4.1",
+              "versionType": "maven"
+            }
+          ],
+          "defaultStatus": "unaffected",
+          "packageURL": "pkg:maven/org.xwiki.platform/xwiki-platform-web-templates"
+        },
+        {
+          "vendor": "xwiki",
+          "product": "xwiki-platform",
+          "collectionURL": "https://nexus.xwiki.org/nexus/content/groups/public",
+          "packageName": "org.xwiki.platform:xwiki-platform-flamingo-skin-resources",
+          "repo": "https://github.com/xwiki/xwiki-platform",
+          "versions": [
+            {
+              "status": "affected",
+              "version": "5.2-milestone-1",
+              "lessThan": "16.10.18",
+              "versionType": "maven"
+            },
+            {
+              "status": "affected",
+              "version": "17.0.0-rc-1",
+              "lessThan": "17.10.10",
+              "versionType": "maven"
+            },
+            {
+              "status": "affected",
+              "version": "18.0.0-rc-1",
+              "lessThan": "18.4.1",
+              "versionType": "maven"
+            }
+          ],
+          "defaultStatus": "unaffected",
+          "packageURL": "pkg:maven/org.xwiki.platform/xwiki-platform-flamingo-skin-resources"
         }
       ],
       "problemType": [
-        "Confused deputy"
-      ]
+        "CWE-94: Improper Control of Generation of Code ('Code Injection')"
+      ],
+      "cwe_ids": [
+        "CWE-94"
+      ],
+      "cvss_severity": "HIGH"
     },
     {
-      "id": "CVE-2026-153298",
-      "publishedDate": "2026-12-15T23:06:55.511Z",
-      "lastModifiedDate": "2026-12-16T17:22:50.762Z",
-      "description": "Incorrect reference resolution in OptimizationGuide in Google Chrome on on Mac prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to obtain sensitive information via crafted network traffic. (Chromium security severity: High)",
-      "severity": "N/A",
-      "fix_suggestion": "📦 受影响组件：Google Chrome\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-146897",
+      "publishedDate": "2026-12-16T13:36:03.802Z",
+      "lastModifiedDate": "2026-12-16T19:10:09.657Z",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in oban-bg oban_web (Oban.Web.SearchComponent module) allows Stored XSS via job args, meta or tags shown as search suggestions.\n\nhighlight/2 in lib/oban/web/live/search_component.ex wraps the matched part of a suggestion in <b> and marks the whole string as safe HTML with raw/1 without escaping it. The Jobs page builds these suggestions from stored job data: tags and the values of args and meta keys. A user of the host application who can get a string into a job's args, meta or tags can store markup that renders in the dashboard when an operator types a search for that field. Injected elements can carry phx-* bindings that push dashboard events, such as cancelling or deleting jobs, with the operator's access, and without a Content Security Policy they can also run script.\n\nThis issue affects oban_web: from 2.10.0-rc.0 before 2.13.4.",
+      "severity": "5.5",
+      "fix_suggestion": "📦 受影响组件：oban-bg oban_web\n🔓 漏洞类型：Cross-site Scripting (XSS) (CWE-79)\n📊 官方评级：MEDIUM (CVSS 5.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+          "url": "https://github.com/oban-bg/oban_web/security/advisories/GHSA-hfx3-3q4m-rqmw",
           "type": "reference"
         },
         {
-          "url": "https://issues.chromium.org/issues/582925773",
+          "url": "https://cna.erlef.org/cves/CVE-2026-146897.html",
+          "type": "reference"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-146897",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/oban-bg/oban_web/commit/6eaba3b103e75041d5a802ef775d46c3ccf3aec3",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/oban-bg/oban_web/commit/4f6fed6ba5641c0c767a1e546fe54a4bfc33c76c",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "Google",
-          "product": "Chrome",
+          "collectionURL": "https://repo.hex.pm",
+          "cpes": [
+            "cpe:2.3:a:oban_web_project:oban_web:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.Oban.Web.SearchComponent'"
+          ],
+          "packageName": "oban_web",
+          "packageURL": "pkg:hex/oban_web",
+          "product": "oban_web",
+          "programFiles": [
+            "lib/oban/web/live/search_component.ex"
+          ],
+          "programRoutines": [
+            {
+              "name": "'Elixir.Oban.Web.SearchComponent':highlight/2"
+            }
+          ],
+          "repo": "https://github.com/oban-bg/oban_web",
+          "vendor": "oban-bg",
           "versions": [
             {
-              "version": "159.0.8154.107",
+              "lessThan": "2.13.4",
               "status": "affected",
-              "lessThan": "159.0.8154.107",
-              "versionType": "custom"
+              "version": "2.10.0-rc.0",
+              "versionType": "semver"
+            }
+          ]
+        },
+        {
+          "collectionURL": "https://github.com",
+          "cpes": [
+            "cpe:2.3:a:oban_web_project:oban_web:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.Oban.Web.SearchComponent'"
+          ],
+          "packageName": "oban-bg/oban_web",
+          "packageURL": "pkg:github/oban-bg/oban_web",
+          "product": "oban_web",
+          "programFiles": [
+            "lib/oban/web/live/search_component.ex"
+          ],
+          "programRoutines": [
+            {
+              "name": "'Elixir.Oban.Web.SearchComponent':highlight/2"
+            }
+          ],
+          "repo": "https://github.com/oban-bg/oban_web",
+          "vendor": "oban-bg",
+          "versions": [
+            {
+              "lessThan": "4f6fed6ba5641c0c767a1e546fe54a4bfc33c76c",
+              "status": "affected",
+              "version": "6eaba3b103e75041d5a802ef775d46c3ccf3aec3",
+              "versionType": "git"
             }
           ]
         }
       ],
       "problemType": [
-        "Incorrect reference resolution"
-      ]
+        "CWE-79 Improper Neutralization of Input During Web Page Generation"
+      ],
+      "cwe_ids": [
+        "CWE-79"
+      ],
+      "cvss_severity": "MEDIUM"
     },
     {
-      "id": "CVE-2026-153127",
-      "publishedDate": "2026-12-15T23:06:53.618Z",
-      "lastModifiedDate": "2026-12-16T17:23:04.265Z",
-      "description": "Incorrect reference resolution in Downloads in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to obtain sensitive information via a crafted HTML page. (Chromium security severity: High)",
+      "id": "CVE-2026-152186",
+      "publishedDate": "2026-12-16T13:35:59.387Z",
+      "lastModifiedDate": "2026-12-16T19:10:12.537Z",
+      "description": "Use of Hard-coded Cryptographic Key vulnerability in oban-bg oban_web (the standalone ghcr.io/oban-bg/oban-dash image) allows an unauthenticated attacker to take full control of the dashboard via a forged LiveView session.\n\nThe standalone app under standalone/ sets a constant secret_key_base in standalone/config/runtime.exs and a constant LiveView signing salt, so every copy of the image signs and accepts the same session tokens. The /live socket is mounted on ObanDash.Endpoint, outside the router pipeline that runs ObanDash.BasicAuth, and the dashboard's access level travels in the signed session. An attacker who runs the public image, copies the session token from their own dashboard and joins the victim's /live socket with it gets full access, whatever BASIC_AUTH_USER, BASIC_AUTH_PASS and OBAN_READ_ONLY say. They can read all job args and cancel, retry or delete the connected application's jobs. Applications that mount the oban_web dashboard in their own endpoint, with their own secret, are not exposed.\n\nThis issue affects oban_web: from 2.11.8 before 2.13.4.",
       "severity": "N/A",
-      "fix_suggestion": "📦 受影响组件：Google Chrome\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "fix_suggestion": "📦 受影响组件：oban-bg oban_web\n🔓 漏洞类型：CWE-321 (CWE-321)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+          "url": "https://github.com/oban-bg/oban_web/security/advisories/GHSA-w6r9-q7f6-fcc4",
           "type": "reference"
         },
         {
-          "url": "https://issues.chromium.org/issues/574522445",
+          "url": "https://cna.erlef.org/cves/CVE-2026-152186.html",
+          "type": "reference"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-152186",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/oban-bg/oban_web/commit/5b59be6ce2ab1c2557cfd7e84da99cca1288de36",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/oban-bg/oban_web/commit/bda8319e38fc76931595c5365049cefc391f8d83",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "Google",
-          "product": "Chrome",
+          "collectionURL": "https://repo.hex.pm",
+          "cpes": [
+            "cpe:2.3:a:oban_web_project:oban_web:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.ObanDash.Endpoint'",
+            "'Elixir.ObanDash.Router'"
+          ],
+          "packageName": "oban_web",
+          "packageURL": "pkg:hex/oban_web",
+          "product": "oban_web",
+          "programFiles": [
+            "standalone/config/runtime.exs",
+            "standalone/config/config.exs",
+            "standalone/lib/oban_dash.ex"
+          ],
+          "repo": "https://github.com/oban-bg/oban_web",
+          "vendor": "oban-bg",
           "versions": [
             {
-              "version": "159.0.8154.107",
+              "lessThan": "2.13.4",
               "status": "affected",
-              "lessThan": "159.0.8154.107",
-              "versionType": "custom"
+              "version": "2.11.8",
+              "versionType": "semver"
+            }
+          ]
+        },
+        {
+          "collectionURL": "https://ghcr.io",
+          "cpes": [
+            "cpe:2.3:a:oban_web_project:oban_web:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.ObanDash.Endpoint'",
+            "'Elixir.ObanDash.Router'"
+          ],
+          "packageName": "oban-bg/oban-dash",
+          "packageURL": "pkg:oci/oban-dash?repository_url=ghcr.io%2Foban-bg%2Foban-dash",
+          "product": "oban_web",
+          "programFiles": [
+            "standalone/config/runtime.exs",
+            "standalone/config/config.exs",
+            "standalone/lib/oban_dash.ex"
+          ],
+          "vendor": "oban-bg",
+          "versions": [
+            {
+              "lessThan": "2.13.4",
+              "status": "affected",
+              "version": "2.11.8",
+              "versionType": "other"
+            }
+          ]
+        },
+        {
+          "collectionURL": "https://github.com",
+          "cpes": [
+            "cpe:2.3:a:oban_web_project:oban_web:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.ObanDash.Endpoint'",
+            "'Elixir.ObanDash.Router'"
+          ],
+          "packageName": "oban-bg/oban_web",
+          "packageURL": "pkg:github/oban-bg/oban_web",
+          "product": "oban_web",
+          "programFiles": [
+            "standalone/config/runtime.exs",
+            "standalone/config/config.exs",
+            "standalone/lib/oban_dash.ex"
+          ],
+          "repo": "https://github.com/oban-bg/oban_web",
+          "vendor": "oban-bg",
+          "versions": [
+            {
+              "lessThan": "bda8319e38fc76931595c5365049cefc391f8d83",
+              "status": "affected",
+              "version": "5b59be6ce2ab1c2557cfd7e84da99cca1288de36",
+              "versionType": "git"
             }
           ]
         }
       ],
       "problemType": [
-        "Incorrect reference resolution"
+        "CWE-321 Use of Hard-coded Cryptographic Key"
+      ],
+      "cwe_ids": [
+        "CWE-321"
       ]
     }
   ]
