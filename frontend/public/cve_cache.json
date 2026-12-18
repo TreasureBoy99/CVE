@@ -2,138 +2,15 @@
   "dataType": "CVE_RECORD",
   "dataVersion": "5.1",
   "cveMetadata": {
-    "total_count": 3,
-    "last_updated": "2026-12-18T10:38:27.449154",
+    "total_count": 0,
+    "last_updated": "2026-12-18T15:40:54.930203",
     "severity_distribution": {
-      "critical": 1,
-      "high": 1,
-      "medium": 1,
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
       "low": 0,
       "none": 0
     }
   },
-  "cves": [
-    {
-      "id": "CVE-2026-152749",
-      "publishedDate": "2026-12-15T16:05:44.064Z",
-      "lastModifiedDate": "2026-12-18T10:35:10.581Z",
-      "description": "A privilege escalation flaw was found in the Security Profiles Operator (SPO) when installed through Operator Lifecycle Manager v0 (OLMv0) on clusters where OLMv0 role aggregation is enabled. Through the role-aggregation behavior described in CVE-2026-133354, a user holding namespace-scoped edit or admin permissions inherits write access to SPO custom resources that was never explicitly granted to them.\nIn SPO releases where the profile kinds are namespaced (EOL 0.8.x, 0.9.0 and 0.10.x), such a user can create a RawSelinuxProfile or AppArmorProfile containing arbitrary, unvalidated security policy. The privileged SPO daemon installs this policy into the kernel policy store on every node, which can allow the user or their workloads to escape container confinement and gain node-level privileges.\nIn SPO 1.0.1 with profile recording enabled, a namespace user can create a ProfileRecording that causes the SPO daemon to create or replace cluster-scoped SeccompProfile or SelinuxProfile objects using the operator's own ServiceAccount, without verifying that the recording owns the target profile. Any workload in the cluster that references an overwritten profile then runs under the attacker-controlled security policy.",
-      "severity": 9.9,
-      "fix_suggestion": "📦 受影响组件：Red Hat Security Profiles Operator\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://access.redhat.com/security/cve/CVE-2026-133354",
-          "type": "reference"
-        },
-        {
-          "url": "https://access.redhat.com/security/cve/CVE-2026-152749",
-          "type": "reference"
-        },
-        {
-          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
-          "type": "reference"
-        },
-        {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2596792",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "vendor": "Red Hat",
-          "product": "Security Profiles Operator",
-          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
-          "packageName": "compliance/openshift-security-profiles-rhel8-operator",
-          "defaultStatus": "affected",
-          "cpes": [
-            "cpe:/a:redhat:openshift_security_profiles_operator:1"
-          ]
-        }
-      ],
-      "problemType": [
-        "Improper Privilege Management"
-      ]
-    },
-    {
-      "id": "CVE-2026-152213",
-      "publishedDate": "2026-12-15T16:05:41.170Z",
-      "lastModifiedDate": "2026-12-18T10:35:10.867Z",
-      "description": "A flaw was found in the OpenShift Serverless Logic Operator's SonataFlow controller. A user with namespace-scoped edit access can create or modify a SonataFlow or SonataFlowPlatform resource that references a Knative Broker in another namespace. The controller checks only that the Broker exists and is ready, then uses its own cluster-wide permissions to create a Trigger in the Broker's namespace that sends events to a service in the user's namespace. It does not check whether the user may access that namespace. As a result, the user can receive events from Brokers in namespaces they cannot otherwise read, and the Trigger stays in the other namespace under the operator's identity.",
-      "severity": 8.5,
-      "fix_suggestion": "📦 受影响组件：Red Hat OpenShift Serverless\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://access.redhat.com/security/cve/CVE-2026-133354",
-          "type": "reference"
-        },
-        {
-          "url": "https://access.redhat.com/security/cve/CVE-2026-152213",
-          "type": "reference"
-        },
-        {
-          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
-          "type": "reference"
-        },
-        {
-          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2596807",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "vendor": "Red Hat",
-          "product": "OpenShift Serverless",
-          "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
-          "packageName": "openshift-serverless-1/logic-rhel9-operator",
-          "defaultStatus": "affected",
-          "cpes": [
-            "cpe:/a:redhat:serverless:1"
-          ]
-        }
-      ],
-      "problemType": [
-        "Improper Privilege Management"
-      ]
-    },
-    {
-      "id": "CVE-2026-152408",
-      "publishedDate": "2026-12-18T10:36:22.882Z",
-      "lastModifiedDate": "2026-12-18T10:36:22.882Z",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Robin W bbp style pack bbp-style-pack allows Code Injection.This issue affects bbp style pack: from n/a before 6.5.5.",
-      "severity": 4.3,
-      "fix_suggestion": "📦 受影响组件：Robin W bbp style pack\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://patchstack.com/database/wordpress/plugin/bbp-style-pack/vulnerability/wordpress-bbp-style-pack-plugin-6-5-5-content-injection-vulnerability?_s_id=cve",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "vendor": "Robin W",
-          "product": "bbp style pack",
-          "packageName": "bbp-style-pack",
-          "collectionURL": "https://wordpress.org/plugins",
-          "defaultStatus": "unaffected",
-          "versions": [
-            {
-              "version": "0",
-              "versionType": "custom",
-              "status": "affected",
-              "lessThan": "6.5.5",
-              "changes": [
-                {
-                  "at": "6.5.5",
-                  "status": "unaffected"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "problemType": [
-        "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS)"
-      ]
-    }
-  ]
+  "cves": []
 }
