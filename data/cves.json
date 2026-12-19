@@ -2,255 +2,57 @@
   "dataType": "CVE_RECORD",
   "dataVersion": "5.1",
   "cveMetadata": {
-    "total_count": 6,
-    "last_updated": "2026-12-19T09:37:57.167534",
+    "total_count": 1,
+    "last_updated": "2026-12-19T15:10:06.836598",
     "severity_distribution": {
       "critical": 0,
-      "high": 6,
+      "high": 0,
       "medium": 0,
-      "low": 0,
+      "low": 1,
       "none": 0
     }
   },
   "cves": [
     {
-      "id": "CVE-2026-147316",
-      "publishedDate": "2026-12-19T09:09:44.733Z",
-      "lastModifiedDate": "2026-12-19T09:09:44.733Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Media WP Rocket wp-rocket allows Stored XSS.This issue affects WP Rocket: from n/a through 3.24.3.",
-      "severity": 7.1,
-      "fix_suggestion": "📦 受影响组件：WP Media WP Rocket\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-152758",
+      "publishedDate": "2026-12-19T14:27:41.217Z",
+      "lastModifiedDate": "2026-12-19T14:27:41.217Z",
+      "description": "### Summary\n\nOn Windows NTFS volumes, `StaticFiles` accepted colons (`:`) in request paths, allowing clients to request NTFS Alternate Data Streams attached to files in a served directory (such as `/<file>:Zone.Identifier`).\n\n### Impact\n\nUnauthenticated clients could read hidden NTFS alternate data streams attached to published static files, such as `Zone.Identifier` metadata left by Windows browsers ([CWE-200](https://cwe.mitre.org/data/definitions/200.html)).\n\nYou are only affected if all of the following are true:\n\n- The application runs on Windows and serves files from an NTFS volume via `StaticFiles`\n- A served file has a named alternate data stream attached to it\n\nPOSIX systems (Linux and macOS) and applications not using `StaticFiles` are not affected.\n\n### Mitigation\n\nUpgrade to Starlette `1.11.2` or later, which rejects request paths containing `:` in `StaticFiles` on Windows.",
+      "severity": 3.7,
+      "fix_suggestion": "📦 受影响组件：Kludex starlette\n🔓 漏洞类型：Exposure of Sensitive Information (CWE-200)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-3-cross-site-scripting-xss-vulnerability?_s_id=cve",
+          "url": "https://github.com/Kludex/starlette/security/advisories/GHSA-x93w-7jmp-whwp",
+          "type": "reference"
+        },
+        {
+          "url": "https://cwe.mitre.org/data/definitions/200.html",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "WP Media",
-          "product": "WP Rocket",
-          "packageName": "wp-rocket",
-          "collectionURL": "https://wordpress.org/plugins",
+          "vendor": "Kludex",
+          "product": "starlette",
+          "collectionURL": "https://pypi.org",
+          "packageName": "starlette",
+          "repo": "https://github.com/Kludex/starlette",
           "defaultStatus": "unaffected",
           "versions": [
             {
-              "version": "0",
-              "versionType": "custom",
+              "version": "0.1.8",
+              "lessThan": "1.11.2",
               "status": "affected",
-              "lessThanOrEqual": "3.24.3",
-              "changes": [
-                {
-                  "at": "3.24.4",
-                  "status": "unaffected"
-                }
-              ]
+              "versionType": "python"
             }
           ]
         }
       ],
       "problemType": [
-        "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
-      ]
-    },
-    {
-      "id": "CVE-2026-152363",
-      "publishedDate": "2026-12-19T09:09:44.112Z",
-      "lastModifiedDate": "2026-12-19T09:09:44.112Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Graphene Digital PLT Graphene graphene allows Reflected XSS.This issue affects Graphene: from n/a before 2.9.7.",
-      "severity": 7.1,
-      "fix_suggestion": "📦 受影响组件：Graphene Digital PLT Graphene\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://patchstack.com/database/wordpress/theme/graphene/vulnerability/wordpress-graphene-theme-2-9-7-cross-site-scripting-xss-vulnerability?_s_id=cve",
-          "type": "reference"
-        }
+        "CWE-200: Exposure of Sensitive Information to an Unauthorized Actor"
       ],
-      "affected": [
-        {
-          "vendor": "Graphene Digital PLT",
-          "product": "Graphene",
-          "packageName": "graphene",
-          "collectionURL": "https://wordpress.org/plugins",
-          "defaultStatus": "unaffected",
-          "versions": [
-            {
-              "version": "0",
-              "versionType": "custom",
-              "status": "affected",
-              "lessThan": "2.9.7",
-              "changes": [
-                {
-                  "at": "2.9.7",
-                  "status": "unaffected"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "problemType": [
-        "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
-      ]
-    },
-    {
-      "id": "CVE-2026-150628",
-      "publishedDate": "2026-12-19T09:09:43.950Z",
-      "lastModifiedDate": "2026-12-19T09:09:43.950Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in HitPay Payment Solutions Pte Ltd HitPay Payment Gateway for WooCommerce hitpay-payment-gateway allows Stored XSS.This issue affects HitPay Payment Gateway for WooCommerce: from n/a before 4.2.4.",
-      "severity": 7.1,
-      "fix_suggestion": "📦 受影响组件：HitPay Payment Solutions Pte Ltd HitPay Payment Gateway for WooCommerce\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://patchstack.com/database/wordpress/plugin/hitpay-payment-gateway/vulnerability/wordpress-hitpay-payment-gateway-for-woocommerce-plugin-4-2-4-cross-site-scripting-xss-vulnerability?_s_id=cve",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "vendor": "HitPay Payment Solutions Pte Ltd",
-          "product": "HitPay Payment Gateway for WooCommerce",
-          "packageName": "hitpay-payment-gateway",
-          "collectionURL": "https://wordpress.org/plugins",
-          "defaultStatus": "unaffected",
-          "versions": [
-            {
-              "version": "0",
-              "versionType": "custom",
-              "status": "affected",
-              "lessThan": "4.2.4",
-              "changes": [
-                {
-                  "at": "4.2.4",
-                  "status": "unaffected"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "problemType": [
-        "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
-      ]
-    },
-    {
-      "id": "CVE-2026-144019",
-      "publishedDate": "2026-12-19T09:09:43.759Z",
-      "lastModifiedDate": "2026-12-19T09:09:43.759Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jonas Donation Platform for WooCommerce: Fundraising & Donation Management wc-donation-platform allows Stored XSS.This issue affects Donation Platform for WooCommerce: Fundraising & Donation Management: from n/a before 1.5.2.",
-      "severity": 7.1,
-      "fix_suggestion": "📦 受影响组件：Jonas Donation Platform for WooCommerce: Fundraising & Donation Management\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://patchstack.com/database/wordpress/plugin/wc-donation-platform/vulnerability/wordpress-donation-platform-for-woocommerce-fundraising-donation-management-plugin-1-5-2-cross-site-scripting-xss-vulnerability?_s_id=cve",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "vendor": "Jonas",
-          "product": "Donation Platform for WooCommerce: Fundraising & Donation Management",
-          "packageName": "wc-donation-platform",
-          "collectionURL": "https://wordpress.org/plugins",
-          "defaultStatus": "unaffected",
-          "versions": [
-            {
-              "version": "0",
-              "versionType": "custom",
-              "status": "affected",
-              "lessThan": "1.5.2",
-              "changes": [
-                {
-                  "at": "1.5.2",
-                  "status": "unaffected"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "problemType": [
-        "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
-      ]
-    },
-    {
-      "id": "CVE-2026-144120",
-      "publishedDate": "2026-12-19T09:09:42.875Z",
-      "lastModifiedDate": "2026-12-19T09:09:42.875Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in tychesoftwares Product Delivery Date for WooCommerce – Lite product-delivery-date-for-woocommerce-lite allows Stored XSS.This issue affects Product Delivery Date for WooCommerce – Lite: from n/a before 4.0.1.",
-      "severity": 7.1,
-      "fix_suggestion": "📦 受影响组件：tychesoftwares Product Delivery Date for WooCommerce – Lite\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://patchstack.com/database/wordpress/plugin/product-delivery-date-for-woocommerce-lite/vulnerability/wordpress-product-delivery-date-for-woocommerce-lite-plugin-4-0-1-cross-site-scripting-xss-vulnerability?_s_id=cve",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "vendor": "tychesoftwares",
-          "product": "Product Delivery Date for WooCommerce – Lite",
-          "packageName": "product-delivery-date-for-woocommerce-lite",
-          "collectionURL": "https://wordpress.org/plugins",
-          "defaultStatus": "unaffected",
-          "versions": [
-            {
-              "version": "0",
-              "versionType": "custom",
-              "status": "affected",
-              "lessThan": "4.0.1",
-              "changes": [
-                {
-                  "at": "4.0.1",
-                  "status": "unaffected"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "problemType": [
-        "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
-      ]
-    },
-    {
-      "id": "CVE-2026-148735",
-      "publishedDate": "2026-12-19T09:09:42.165Z",
-      "lastModifiedDate": "2026-12-19T09:09:42.165Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Tribulant Software Newsletters newsletters-lite allows Reflected XSS.This issue affects Newsletters: from n/a before 4.18.4.",
-      "severity": 7.1,
-      "fix_suggestion": "📦 受影响组件：Tribulant Software Newsletters\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://patchstack.com/database/wordpress/plugin/newsletters-lite/vulnerability/wordpress-newsletters-plugin-4-18-4-cross-site-scripting-xss-vulnerability?_s_id=cve",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "vendor": "Tribulant Software",
-          "product": "Newsletters",
-          "packageName": "newsletters-lite",
-          "collectionURL": "https://wordpress.org/plugins",
-          "defaultStatus": "unaffected",
-          "versions": [
-            {
-              "version": "0",
-              "versionType": "custom",
-              "status": "affected",
-              "lessThan": "4.18.4",
-              "changes": [
-                {
-                  "at": "4.18.4",
-                  "status": "unaffected"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "problemType": [
-        "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
+      "cwe_ids": [
+        "CWE-200"
       ]
     }
   ]
