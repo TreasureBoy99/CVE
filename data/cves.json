@@ -2,118 +2,360 @@
   "dataType": "CVE_RECORD",
   "dataVersion": "5.1",
   "cveMetadata": {
-    "total_count": 2,
-    "last_updated": "2026-12-26T19:28:27.085086",
+    "total_count": 3,
+    "last_updated": "2026-12-26T22:56:56.635239",
     "severity_distribution": {
       "critical": 0,
       "high": 2,
       "medium": 0,
       "low": 0,
-      "none": 0
+      "none": 1
     }
   },
   "cves": [
     {
-      "id": "CVE-2026-159651",
-      "publishedDate": "2026-12-24T22:34:02.559Z",
-      "lastModifiedDate": "2026-12-26T19:05:28.678Z",
-      "description": "anacron 2.3-46 through 2.3-53, including 2.3 before 2.3-50ubuntu1.1 in Ubuntu 26.10 (Stonking), has a local code-execution backdoor, exploitable by a user able to create /tmp content that matches a specific SHA-256 hash. This backdoored software executed by default, as root, in a current production non-LTS Linux desktop distribution (on initial release; later patched). A mitigating factor is that exploitation generally requires local access, and the content that matches the specific hash may realistically only be known by the backdoor's author. 2.3-53.1 is a fixed version.",
-      "severity": 7,
-      "fix_suggestion": "📦 受影响组件：itzur Anacron\n🔓 漏洞类型：CWE-506 (CWE-506)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/anacron/anacron_2.3-50ubuntu1.debian.tar.xz",
-          "type": "reference"
-        },
-        {
-          "url": "https://archive.ubuntu.com/ubuntu/pool/main/a/anacron/anacron_2.3-50ubuntu1_amd64.deb",
-          "type": "reference"
-        },
-        {
-          "url": "https://salsa.debian.org/debian/anacron/-/commit/2ae4c0027845700e4ac8a9031c1804a0b318c8eb",
-          "type": "reference"
-        },
-        {
-          "url": "https://salsa.debian.org/debian/anacron/-/commit/2a7124685dac58b8b3667e986593d77a60d7b5a7",
-          "type": "reference"
-        },
-        {
-          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "defaultStatus": "unaffected",
-          "product": "Anacron",
-          "vendor": "itzur",
-          "versions": [
-            {
-              "lessThan": "2.3-53.1",
-              "status": "affected",
-              "version": "2.3-46",
-              "versionType": "custom"
-            }
-          ]
-        }
-      ],
-      "problemType": [
-        "CWE-506 Embedded Malicious Code"
-      ],
-      "cwe_ids": [
-        "CWE-506"
-      ]
-    },
-    {
-      "id": "CVE-2026-160301",
-      "publishedDate": "2026-12-26T15:12:08.857Z",
-      "lastModifiedDate": "2026-12-26T19:05:30.132Z",
-      "description": "Catalyst::Plugin::CSRFToken versions from 1.001 before 1.100 for Perl expose a stable CSRF token to a BREACH compression oracle.\n\nCatalyst::Plugin::CSRFToken provides CSRF protection for Catalyst applications.\n\ncsrf_token generates one token per session and form ID and returns the same value on every call for that token's lifetime. When a response carrying the token also echoes attacker-controlled input and is compressed, the chosen values and the resulting compressed lengths form a BREACH oracle.\n\nAn attacker able to query it can recover the token and pass the CSRF check.",
+      "id": "CVE-2026-154051",
+      "publishedDate": "2026-12-26T22:31:48.921Z",
+      "lastModifiedDate": "2026-12-26T22:31:48.921Z",
+      "description": "Incorrect Authorization vulnerability in ash-project ash_json_api lets an API client filter the records of related and relationship routes on data hidden from them, and learn its value from which records come back.\n\nAshJsonApi.Controllers.Helpers.fetch_related/2 applied the request's filter parameter with Ash.Query.filter/2, which treats a filter as trusted code, instead of Ash.Query.filter_input/3. The filter could therefore reference attributes with public?: false, attributes forbidden by field policies (which input filters replace with nil), and relationships to records hidden by read policies. Probes such as contains recover a hidden value one character at a time, for example another user's API token. Before 1.6.0 the index route had the same flaw. The fix applies the filter with Ash.Query.filter_input/3 and the API's field-name transformer, as the index route does.\n\nThis issue affects ash_json_api: from 0.1.2 before 1.9.0.",
       "severity": "8.5",
-      "fix_suggestion": "🔓 漏洞类型：CWE-204, Cross-Site Request Forgery (CSRF) (CWE-204, CWE-352)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "fix_suggestion": "📦 受影响组件：ash-project ash_json_api\n🔓 漏洞类型：Incorrect Authorization (CWE-863)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://metacpan.org/release/JJNAPIORK/Catalyst-Plugin-CSRFToken-1.100/changes",
+          "url": "https://github.com/ash-project/ash_json_api/security/advisories/GHSA-6f3x-5xr2-7x23",
+          "type": "reference"
+        },
+        {
+          "url": "https://cna.erlef.org/cves/CVE-2026-154051.html",
+          "type": "reference"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-154051",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/ash-project/ash_json_api/commit/ae62665714a28f34bf81a8f96273eb085dd270c1",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/ash-project/ash_json_api/commit/10f793a6a100c038822b9d79a10cbddd7299bc04",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "collectionURL": "https://cpan.org/modules",
+          "collectionURL": "https://repo.hex.pm",
+          "cpes": [
+            "cpe:2.3:a:ash-project:ash_json_api:*:*:*:*:*:*:*:*"
+          ],
           "defaultStatus": "unaffected",
           "modules": [
-            "Catalyst::Plugin::CSRFToken"
+            "'Elixir.AshJsonApi.Controllers.Helpers'"
           ],
-          "packageName": "Catalyst-Plugin-CSRFToken",
-          "packageURL": "pkg:cpan/Catalyst-Plugin-CSRFToken",
+          "packageName": "ash_json_api",
+          "packageURL": "pkg:hex/ash_json_api",
+          "product": "ash_json_api",
           "programFiles": [
-            "lib/Catalyst/Plugin/CSRFToken.pm"
+            "lib/ash_json_api/controllers/helpers.ex"
           ],
           "programRoutines": [
             {
-              "name": "Catalyst::Plugin::CSRFToken::csrf_token"
+              "name": "'Elixir.AshJsonApi.Controllers.Helpers':fetch_related/2"
             }
           ],
-          "repo": "https://github.com/jjn1056/Catalyst-Plugin-CSRFToken",
+          "repo": "https://github.com/ash-project/ash_json_api",
+          "vendor": "ash-project",
           "versions": [
             {
-              "lessThan": "1.100",
+              "lessThan": "1.9.0",
               "status": "affected",
-              "version": "1.001",
-              "versionType": "custom"
+              "version": "0.1.2",
+              "versionType": "semver"
+            }
+          ]
+        },
+        {
+          "collectionURL": "https://github.com",
+          "cpes": [
+            "cpe:2.3:a:ash-project:ash_json_api:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.AshJsonApi.Controllers.Helpers'"
+          ],
+          "packageName": "ash-project/ash_json_api",
+          "packageURL": "pkg:github/ash-project/ash_json_api",
+          "product": "ash_json_api",
+          "programFiles": [
+            "lib/ash_json_api/controllers/helpers.ex"
+          ],
+          "programRoutines": [
+            {
+              "name": "'Elixir.AshJsonApi.Controllers.Helpers':fetch_related/2"
+            }
+          ],
+          "repo": "https://github.com/ash-project/ash_json_api",
+          "vendor": "ash-project",
+          "versions": [
+            {
+              "lessThan": "10f793a6a100c038822b9d79a10cbddd7299bc04",
+              "status": "affected",
+              "version": "ae62665714a28f34bf81a8f96273eb085dd270c1",
+              "versionType": "git"
             }
           ]
         }
       ],
       "problemType": [
-        "CWE-204 Observable Response Discrepancy",
-        "CWE-352 Cross-Site Request Forgery (CSRF)"
+        "CWE-863 Incorrect Authorization"
       ],
       "cwe_ids": [
-        "CWE-204",
-        "CWE-352"
+        "CWE-863"
       ],
       "cvss_severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-133554",
+      "publishedDate": "2026-12-26T22:31:20.706Z",
+      "lastModifiedDate": "2026-12-26T22:31:20.706Z",
+      "description": "Incorrect Authorization vulnerability in Ash.Policy.FilterCheck in ash-project ash allows an attacker who reaches an action without an actor to read, update and destroy records that a forbid_if or authorize_unless policy forbids.\n\nAsh.Policy.FilterCheck.__using__/1 (lib/ash/policy/filter_check.ex) generates a strict_check/3 clause for a nil actor that returns {:ok, false} whenever the check's expression references ^actor. Under authorize_if that result refuses, as intended. Under forbid_if a false check does not forbid, and under authorize_unless it authorizes. A policy such as forbid_if expr(owner_id != ^actor(:id)) followed by authorize_if always() therefore stops every actor that is not the owner except a missing one. An actor that is present with a nil id is decided by a filter and is refused. Every expr(...) check and every custom filter check is affected.\n\nThis issue affects ash: from 2.0.0-rc.3 before 3.43.0.",
+      "severity": "8.5",
+      "fix_suggestion": "📦 受影响组件：ash-project ash\n🔓 漏洞类型：Incorrect Authorization (CWE-863)\n📊 官方评级：HIGH (CVSS 8.5)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/ash-project/ash/security/advisories/GHSA-387c-69m2-f84c",
+          "type": "reference"
+        },
+        {
+          "url": "https://cna.erlef.org/cves/CVE-2026-133554.html",
+          "type": "reference"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-133554",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/ash-project/ash/commit/619adcee93b7ef53be97f70a3c5b0b3d70ba0967",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/ash-project/ash/commit/dff83242617c5d427428c98b1d6050bb98728134",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "collectionURL": "https://repo.hex.pm",
+          "cpes": [
+            "cpe:2.3:a:ash-project:ash:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.Ash.Policy.FilterCheck'",
+            "'Elixir.Ash.Policy.Check.Expression'"
+          ],
+          "packageName": "ash",
+          "packageURL": "pkg:hex/ash",
+          "product": "ash",
+          "programFiles": [
+            "lib/ash/policy/filter_check.ex",
+            "lib/ash/policy/check/expression.ex"
+          ],
+          "programRoutines": [
+            {
+              "name": "'Elixir.Ash.Policy.FilterCheck':'MACRO-__using__'/2"
+            },
+            {
+              "name": "'Elixir.Ash.Policy.Check.Expression':strict_check/3"
+            }
+          ],
+          "repo": "https://github.com/ash-project/ash",
+          "vendor": "ash-project",
+          "versions": [
+            {
+              "lessThan": "3.43.0",
+              "status": "affected",
+              "version": "2.0.0-rc.3",
+              "versionType": "semver"
+            }
+          ]
+        },
+        {
+          "collectionURL": "https://github.com",
+          "cpes": [
+            "cpe:2.3:a:ash-project:ash:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.Ash.Policy.FilterCheck'",
+            "'Elixir.Ash.Policy.Check.Expression'"
+          ],
+          "packageName": "ash-project/ash",
+          "packageURL": "pkg:github/ash-project/ash",
+          "product": "ash",
+          "programFiles": [
+            "lib/ash/policy/filter_check.ex",
+            "lib/ash/policy/check/expression.ex"
+          ],
+          "programRoutines": [
+            {
+              "name": "'Elixir.Ash.Policy.FilterCheck':'MACRO-__using__'/2"
+            },
+            {
+              "name": "'Elixir.Ash.Policy.Check.Expression':strict_check/3"
+            }
+          ],
+          "repo": "https://github.com/ash-project/ash",
+          "vendor": "ash-project",
+          "versions": [
+            {
+              "lessThan": "dff83242617c5d427428c98b1d6050bb98728134",
+              "status": "affected",
+              "version": "619adcee93b7ef53be97f70a3c5b0b3d70ba0967",
+              "versionType": "git"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "CWE-863 Incorrect Authorization"
+      ],
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "cvss_severity": "HIGH"
+    },
+    {
+      "id": "CVE-2026-147603",
+      "publishedDate": "2026-12-26T22:30:54.840Z",
+      "lastModifiedDate": "2026-12-26T22:30:54.840Z",
+      "description": "Improper Removal of Sensitive Information Before Storage or Transfer vulnerability in Ash.Actions.Read in ash-project ash allows an actor who may read records, but not a field that a field policy protects, to read the values of that field via keyset pagination cursors.\n\nWhen a keyset-paginated read sorts by a protected attribute, Ash.Actions.Read builds each record's keyset with Ash.Page.Keyset.data_with_keyset/3 before it applies field policies. The cursor in __metadata__.keyset holds the real value, while the record shows %Ash.ForbiddenField{}. Sorts set by the action, a preparation or Ash.Query.sort/3 are affected. Sorts from Ash.Query.sort_input/3 are not, because the authorizer rewrites them. Only field policies that are decided per record leak values.\n\nThis issue affects ash: from 2.19.0 before 3.43.0.",
+      "severity": "N/A",
+      "fix_suggestion": "📦 受影响组件：ash-project ash\n🔓 漏洞类型：CWE-212 (CWE-212)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/ash-project/ash/security/advisories/GHSA-5hwm-3jc5-p5wq",
+          "type": "reference"
+        },
+        {
+          "url": "https://cna.erlef.org/cves/CVE-2026-147603.html",
+          "type": "reference"
+        },
+        {
+          "url": "https://osv.dev/vulnerability/EEF-CVE-2026-147603",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/ash-project/ash/commit/c48cb08026cf56b1ac33209203bc9c00061b40b8",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/ash-project/ash/commit/79e1b0d9bf33d971d061b5a028b94ab84137a0a6",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "collectionURL": "https://repo.hex.pm",
+          "cpes": [
+            "cpe:2.3:a:ash-project:ash:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.Ash.Actions.Read'",
+            "'Elixir.Ash.Page.Keyset'",
+            "'Elixir.Ash'"
+          ],
+          "packageName": "ash",
+          "packageURL": "pkg:hex/ash",
+          "product": "ash",
+          "programFiles": [
+            "lib/ash/actions/read/read.ex",
+            "lib/ash/page/keyset.ex",
+            "lib/ash.ex"
+          ],
+          "programRoutines": [
+            {
+              "name": "'Elixir.Ash.Actions.Read':add_keysets/3"
+            },
+            {
+              "name": "'Elixir.Ash.Actions.Read':run_authorize_results/2"
+            },
+            {
+              "name": "'Elixir.Ash.Page.Keyset':data_with_keyset/3"
+            },
+            {
+              "name": "'Elixir.Ash':read/2"
+            },
+            {
+              "name": "'Elixir.Ash':read!/2"
+            }
+          ],
+          "repo": "https://github.com/ash-project/ash",
+          "vendor": "ash-project",
+          "versions": [
+            {
+              "lessThan": "3.43.0",
+              "status": "affected",
+              "version": "2.19.0",
+              "versionType": "semver"
+            }
+          ]
+        },
+        {
+          "collectionURL": "https://github.com",
+          "cpes": [
+            "cpe:2.3:a:ash-project:ash:*:*:*:*:*:*:*:*"
+          ],
+          "defaultStatus": "unaffected",
+          "modules": [
+            "'Elixir.Ash.Actions.Read'",
+            "'Elixir.Ash.Page.Keyset'",
+            "'Elixir.Ash'"
+          ],
+          "packageName": "ash-project/ash",
+          "packageURL": "pkg:github/ash-project/ash",
+          "product": "ash",
+          "programFiles": [
+            "lib/ash/actions/read/read.ex",
+            "lib/ash/page/keyset.ex",
+            "lib/ash.ex"
+          ],
+          "programRoutines": [
+            {
+              "name": "'Elixir.Ash.Actions.Read':add_keysets/3"
+            },
+            {
+              "name": "'Elixir.Ash.Actions.Read':run_authorize_results/2"
+            },
+            {
+              "name": "'Elixir.Ash.Page.Keyset':data_with_keyset/3"
+            },
+            {
+              "name": "'Elixir.Ash':read/2"
+            },
+            {
+              "name": "'Elixir.Ash':read!/2"
+            }
+          ],
+          "repo": "https://github.com/ash-project/ash",
+          "vendor": "ash-project",
+          "versions": [
+            {
+              "lessThan": "79e1b0d9bf33d971d061b5a028b94ab84137a0a6",
+              "status": "affected",
+              "version": "c48cb08026cf56b1ac33209203bc9c00061b40b8",
+              "versionType": "git"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "CWE-212 Improper Removal of Sensitive Information Before Storage or Transfer"
+      ],
+      "cwe_ids": [
+        "CWE-212"
+      ]
     }
   ]
 }
