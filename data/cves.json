@@ -2,71 +2,300 @@
   "dataType": "CVE_RECORD",
   "dataVersion": "5.1",
   "cveMetadata": {
-    "total_count": 1,
-    "last_updated": "2026-12-30T09:50:59.602156",
+    "total_count": 6,
+    "last_updated": "2026-12-30T16:39:35.826917",
     "severity_distribution": {
       "critical": 1,
-      "high": 0,
-      "medium": 0,
+      "high": 1,
+      "medium": 4,
       "low": 0,
       "none": 0
     }
   },
   "cves": [
     {
-      "id": "CVE-2026-162122",
-      "publishedDate": "2026-12-30T09:45:10.122Z",
-      "lastModifiedDate": "2026-12-30T09:45:10.122Z",
-      "description": "A security vulnerability has been detected in Universidad de Chile SUCHAI Flight Software up to 3.0.0.rc-2. This affects the function obc_system of the file src/system/cmdOBC.c of the component OBC Command Handler. Such manipulation leads to os command injection. The attack can be launched remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "severity": 10,
-      "fix_suggestion": "📦 受影响组件：Universidad de Chile SUCHAI Flight Software\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-71999",
+      "publishedDate": "2026-12-30T16:32:58.324Z",
+      "lastModifiedDate": "2026-12-30T16:32:58.324Z",
+      "description": "Robustel M1200 firmware before 5.3.7 contains an OS command injection vulnerability in the /weblogin endpoint that allows unauthenticated remote attackers to execute arbitrary commands as root. When username validation or authentication fails, weblogin.lua concatenates the original, unvalidated username parameter into a double-quoted argument of a /usr/bin/black_box command run through os.execute, where shell command substitution remains active. Attackers can send a login request with a username containing $(...) command substitution to execute commands in the root nginx process.",
+      "severity": 9.8,
+      "fix_suggestion": "📦 受影响组件：Robustel M1200\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://vuldb.com/vuln/467223",
+          "url": "https://support.robustel.com/portal/en/kb/articles/m1200-firmware-download",
           "type": "reference"
         },
         {
-          "url": "https://vuldb.com/vuln/467223/cti",
+          "url": "https://support.robustel.com/portal/en/kb/vulnerability-reports",
           "type": "reference"
         },
         {
-          "url": "https://vuldb.com/cve/CVE-2026-162122",
+          "url": "https://www.vulncheck.com/advisories/robustel-m1200-before-5.3.7-unauthenticated-os-command-injection-via-login-username",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Robustel",
+          "product": "M1200",
+          "defaultStatus": "unaffected",
+          "programFiles": [
+            "weblogin.lua"
+          ],
+          "programRoutines": [
+            {
+              "name": "c_aaa_login_check"
+            }
+          ],
+          "versions": [
+            {
+              "version": "0",
+              "status": "affected",
+              "versionType": "custom",
+              "lessThan": "5.3.7"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+      ]
+    },
+    {
+      "id": "CVE-2026-81752",
+      "publishedDate": "2026-12-23T18:59:09.736Z",
+      "lastModifiedDate": "2026-12-30T16:35:30.395Z",
+      "description": "ZITADEL 4.0.0 prior to 4.23.0 contains an improper neutralization of wildcards vulnerability in the organization domain claim, where the query in internal/query/user.go and user_claimed_user_ids.sql matches users against the pattern LIKE '%@' + domain without escaping the LIKE metacharacters % and _ in the verified domain. An attacker with permission to manage the domains of any organization (org.write, such as an organization owner) can add and verify a domain such as % or %.com, causing ZITADEL to rename matching users of every other organization on the instance to a generated temporary username and lock them out of sign-in by username. Exploitation requires that organization domains are verified without a DNS or HTTP challenge, which is the case when Validate Organization Domains is disabled.",
+      "severity": 7.1,
+      "fix_suggestion": "📦 受影响组件：ZITADEL ZITADEL\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/zitadel/zitadel/security/advisories/GHSA-g7q4-vwjg-vxcq",
           "type": "reference"
         },
         {
-          "url": "https://vuldb.com/submit/1140712",
+          "url": "https://github.com/zitadel/zitadel/commit/78c3c6e5448198a8eedf599b8877f6391c1feaba",
           "type": "reference"
         },
         {
-          "url": "https://github.com/Axelioc/CVE/blob/main/SUCHAI/suchai-fsw/obc_system/obc_system.md",
+          "url": "https://github.com/zitadel/zitadel/releases/tag/v4.23.0",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/zitadel-prior-to-4.23.0-instance-wide-username-claim-via-like-wildcards-in-organization-domain",
+          "type": "reference"
+        },
+        {
+          "url": "https://codeant.ai/security-research/cve-2026-81752",
           "type": "poc"
         }
       ],
       "affected": [
         {
-          "vendor": "Universidad de Chile",
-          "product": "SUCHAI Flight Software",
+          "vendor": "ZITADEL",
+          "product": "ZITADEL",
+          "collectionURL": "https://pkg.go.dev",
+          "packageName": "github.com/zitadel/zitadel",
+          "packageURL": "pkg:golang/github.com/zitadel/zitadel",
+          "repo": "https://github.com/zitadel/zitadel",
+          "defaultStatus": "unaffected",
+          "programFiles": [
+            "internal/query/user.go",
+            "internal/query/user_claimed_user_ids.sql"
+          ],
           "versions": [
             {
-              "version": "3.0.0.rc-1",
-              "status": "affected"
+              "version": "4.0.0",
+              "status": "affected",
+              "versionType": "semver",
+              "lessThan": "4.23.0"
             },
             {
-              "version": "3.0.0.rc-2",
-              "status": "affected"
+              "version": "4.23.0",
+              "status": "unaffected",
+              "versionType": "semver"
             }
-          ],
-          "cpes": [
-            "cpe:2.3:a:universidad_de_chile:suchai_flight_software:*:*:*:*:*:*:*:*"
-          ],
-          "modules": [
-            "OBC Command Handler"
           ]
         }
       ],
       "problemType": [
-        "OS Command Injection",
-        "Command Injection"
+        "Improper Neutralization of Wildcards or Matching Symbols"
+      ]
+    },
+    {
+      "id": "CVE-2026-72000",
+      "publishedDate": "2026-12-30T16:33:21.462Z",
+      "lastModifiedDate": "2026-12-30T16:33:21.462Z",
+      "description": "Robustel M1200 firmware before 5.3.7 contains an OS command injection vulnerability in the /ajax/unblock_one_login handler that allows authenticated administrators to create or truncate arbitrary files as root. The c_webs_unblock_one_login function in roscgi.so inserts the file_name parameter into an unquoted iptables command executed through system(), and its shell metacharacter blacklist omits the < and > characters. Attackers can supply a file_name value containing output redirection to create or truncate any root-writable file on the device.",
+      "severity": 6.5,
+      "fix_suggestion": "📦 受影响组件：Robustel M1200\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://support.robustel.com/portal/en/kb/articles/m1200-firmware-download",
+          "type": "reference"
+        },
+        {
+          "url": "https://support.robustel.com/portal/en/kb/vulnerability-reports",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/robustel-m1200-before-5.3.7-authenticated-root-file-creation-via-unblock-one-login-shell-redirection",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Robustel",
+          "product": "M1200",
+          "defaultStatus": "unaffected",
+          "programFiles": [
+            "roscgi.so"
+          ],
+          "programRoutines": [
+            {
+              "name": "c_webs_unblock_one_login"
+            }
+          ],
+          "versions": [
+            {
+              "version": "0",
+              "status": "affected",
+              "versionType": "custom",
+              "lessThan": "5.3.7"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+      ]
+    },
+    {
+      "id": "CVE-2026-162594",
+      "publishedDate": "2026-12-30T16:33:52.990Z",
+      "lastModifiedDate": "2026-12-30T16:33:52.990Z",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Plugins360 Labs All-in-One Video Gallery all-in-one-video-gallery allows Code Injection.This issue affects All-in-One Video Gallery: from n/a before 5.5.0.",
+      "severity": 5.3,
+      "fix_suggestion": "📦 受影响组件：Plugins360 Labs All-in-One Video Gallery\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/all-in-one-video-gallery/vulnerability/wordpress-all-in-one-video-gallery-plugin-5-5-0-content-injection-vulnerability?_s_id=cve",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Plugins360 Labs",
+          "product": "All-in-One Video Gallery",
+          "packageName": "all-in-one-video-gallery",
+          "collectionURL": "https://wordpress.org/plugins",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "versionType": "custom",
+              "status": "affected",
+              "lessThan": "5.5.0",
+              "changes": [
+                {
+                  "at": "5.5.0",
+                  "status": "unaffected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS)"
+      ]
+    },
+    {
+      "id": "CVE-2026-71998",
+      "publishedDate": "2026-12-30T16:32:30.080Z",
+      "lastModifiedDate": "2026-12-30T16:32:30.080Z",
+      "description": "Robustel M1200 firmware before 5.3.7 contains a stack-based buffer overflow vulnerability in the /ajax/get_call_records handler that allows authenticated attackers to cause a denial of service. The c_web_get_call_records function in roscgi.so copies the filter_msg parameter into a 680-byte stack buffer with unbounded strcat calls, and its length check rejects long values only when they also match a shell injection blacklist. Attackers can send a long alphanumeric filter_msg value to overflow the buffer, corrupt the stack, and crash the nginx worker, and can repeat the request to keep the web interface unavailable.",
+      "severity": 4.9,
+      "fix_suggestion": "📦 受影响组件：Robustel M1200\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://support.robustel.com/portal/en/kb/articles/m1200-firmware-download",
+          "type": "reference"
+        },
+        {
+          "url": "https://support.robustel.com/portal/en/kb/vulnerability-reports",
+          "type": "reference"
+        },
+        {
+          "url": "https://www.vulncheck.com/advisories/robustel-m1200-before-5.3.7-authenticated-stack-based-buffer-overflow-dos-via-get-call-records",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Robustel",
+          "product": "M1200",
+          "defaultStatus": "unaffected",
+          "programFiles": [
+            "roscgi.so"
+          ],
+          "programRoutines": [
+            {
+              "name": "c_web_get_call_records"
+            }
+          ],
+          "versions": [
+            {
+              "version": "0",
+              "status": "affected",
+              "versionType": "custom",
+              "lessThan": "5.3.7"
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Stack-based Buffer Overflow"
+      ]
+    },
+    {
+      "id": "CVE-2026-162596",
+      "publishedDate": "2026-12-30T16:34:12.641Z",
+      "lastModifiedDate": "2026-12-30T16:34:12.641Z",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Plugins360 Labs All-in-One Video Gallery all-in-one-video-gallery allows Code Injection.This issue affects All-in-One Video Gallery: from n/a before 5.5.0.",
+      "severity": 4.3,
+      "fix_suggestion": "📦 受影响组件：Plugins360 Labs All-in-One Video Gallery\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://patchstack.com/database/wordpress/plugin/all-in-one-video-gallery/vulnerability/wordpress-all-in-one-video-gallery-plugin-5-5-0-content-injection-vulnerability-2?_s_id=cve",
+          "type": "reference"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "Plugins360 Labs",
+          "product": "All-in-One Video Gallery",
+          "packageName": "all-in-one-video-gallery",
+          "collectionURL": "https://wordpress.org/plugins",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "versionType": "custom",
+              "status": "affected",
+              "lessThan": "5.5.0",
+              "changes": [
+                {
+                  "at": "5.5.0",
+                  "status": "unaffected"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "problemType": [
+        "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS)"
       ]
     }
   ]
