@@ -2,71 +2,121 @@
   "dataType": "CVE_RECORD",
   "dataVersion": "5.1",
   "cveMetadata": {
-    "total_count": 1,
-    "last_updated": "2026-12-30T22:49:35.039494",
+    "total_count": 2,
+    "last_updated": "2026-12-31T03:09:21.280818",
     "severity_distribution": {
       "critical": 0,
       "high": 1,
       "medium": 0,
       "low": 0,
-      "none": 0
+      "none": 1
     }
   },
   "cves": [
     {
-      "id": "CVE-2026-162415",
-      "publishedDate": "2026-12-30T22:45:11.550Z",
-      "lastModifiedDate": "2026-12-30T22:45:11.550Z",
-      "description": "A security flaw has been discovered in Tenda AC18 15.03.05.19(6318). This impacts the function formGetDhcpServer of the component httpd. Performing a manipulation of the argument dhcps.start results in stack-based buffer overflow. The attack may be initiated remotely. The exploit has been released to the public and may be used for attacks.",
-      "severity": 7.5,
-      "fix_suggestion": "📦 受影响组件：Tenda AC18\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-162560",
+      "publishedDate": "2026-12-31T03:00:13.371Z",
+      "lastModifiedDate": "2026-12-31T03:00:13.371Z",
+      "description": "A security vulnerability has been detected in doramart DoraCMS up to 1.1.1. This impacts an unknown function of the file routes/system.js. The manipulation leads to unrestricted upload. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": 7.3,
+      "fix_suggestion": "📦 受影响组件：doramart DoraCMS\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://vuldb.com/vuln/467554",
+          "url": "https://vuldb.com/vuln/467664",
           "type": "reference"
         },
         {
-          "url": "https://vuldb.com/vuln/467554/cti",
+          "url": "https://vuldb.com/vuln/467664/cti",
           "type": "reference"
         },
         {
-          "url": "https://vuldb.com/cve/CVE-2026-162415",
+          "url": "https://vuldb.com/cve/CVE-2026-162560",
           "type": "reference"
         },
         {
-          "url": "https://vuldb.com/submit/1171325",
+          "url": "https://vuldb.com/submit/1124533",
           "type": "reference"
         },
         {
-          "url": "https://github.com/qwq-nm/CVE/tree/main/CVE21",
+          "url": "https://github.com/zast-ai/vulnerability-reports/blob/main/DoraCMS/xss_upload.md",
           "type": "poc"
+        }
+      ],
+      "affected": [
+        {
+          "vendor": "doramart",
+          "product": "DoraCMS",
+          "versions": [
+            {
+              "version": "1.1.0",
+              "status": "affected"
+            },
+            {
+              "version": "1.1.1",
+              "status": "affected"
+            }
+          ],
+          "cpes": [
+            "cpe:2.3:a:doramart:doracms:*:*:*:*:*:*:*:*"
+          ]
+        }
+      ],
+      "problemType": [
+        "Unrestricted Upload",
+        "Improper Access Controls"
+      ]
+    },
+    {
+      "id": "CVE-2026-162909",
+      "publishedDate": "2026-12-31T02:56:34.357Z",
+      "lastModifiedDate": "2026-12-31T02:56:34.357Z",
+      "description": "Weaviate before 1.39.3 does not enforce RBAC on the target of a GraphQL nearObject search. The resolver authorizes read_data only for the collection being searched, whereas the beacon in nearObject may name an object in a different collection; the shared vector lookup then loads that object's vector through an internal repository call with no principal and no second authorization check. An authenticated user with read_collections plus create_data and read_data on one collection, who knows the collection name and UUID of an object in a collection they cannot read, can insert chosen probe vectors into their own collection and issue a nearObject search whose beacon names the protected object. The returned distances allow the protected object's stored (normalized) vector to be reconstructed, even though a direct read of the same object is denied with 403.",
+      "severity": "N/A",
+      "fix_suggestion": "📦 受影响组件：Weaviate Weaviate\n🔓 漏洞类型：CWE-514 (CWE-514)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "references": [
+        {
+          "url": "https://github.com/weaviate/weaviate/pull/12930",
+          "type": "reference"
         },
         {
-          "url": "https://www.tenda.com.cn/",
+          "url": "https://github.com/weaviate/weaviate/releases/tag/v1.39.3",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/weaviate/security-hall-of-fame",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "Tenda",
-          "product": "AC18",
+          "collectionURL": "https://github.com/weaviate/weaviate",
+          "defaultStatus": "unaffected",
+          "modules": [
+            "GraphQL Get API (nearObject search)",
+            "RBAC authorization"
+          ],
+          "product": "Weaviate",
+          "programFiles": [
+            "adapters/handlers/graphql/local/get/class_builder_fields.go",
+            "usecases/traverser/near_params_vector.go"
+          ],
+          "repo": "https://github.com/weaviate/weaviate",
+          "vendor": "Weaviate",
           "versions": [
             {
-              "version": "15.03.05.19(6318)",
-              "status": "affected"
+              "lessThan": "1.39.3",
+              "status": "affected",
+              "version": "0",
+              "versionType": "semver"
             }
-          ],
-          "cpes": [
-            "cpe:2.3:o:tenda:ac18_firmware:*:*:*:*:*:*:*:*"
-          ],
-          "modules": [
-            "httpd"
           ]
         }
       ],
       "problemType": [
-        "Stack-based Buffer Overflow",
-        "Memory Corruption"
+        "CWE-514 Covert Channel"
+      ],
+      "cwe_ids": [
+        "CWE-514"
       ]
     }
   ]
