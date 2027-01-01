@@ -2,163 +2,71 @@
   "dataType": "CVE_RECORD",
   "dataVersion": "5.1",
   "cveMetadata": {
-    "total_count": 3,
-    "last_updated": "2027-01-01T17:14:56.266496",
+    "total_count": 1,
+    "last_updated": "2027-01-01T20:24:23.862477",
     "severity_distribution": {
       "critical": 0,
-      "high": 1,
+      "high": 0,
       "medium": 1,
       "low": 0,
-      "none": 1
+      "none": 0
     }
   },
   "cves": [
     {
-      "id": "CVE-2027-1983",
-      "publishedDate": "2027-01-01T17:10:11.052Z",
-      "lastModifiedDate": "2027-01-01T17:10:11.052Z",
-      "description": "Craft CMS let request params set an asset's stored filename when saving it through ElementsController::actionSave()(/actions/elements/save) or inline editing (/actions/element-indexes/save-elements). Changing filename directly skipped the extension check that renames through newFilename go through, and left the file on disk where it was.\n\n\n\nAssetsController::actionReplaceFile() (/actions/assets/replace-file), given both assetId and sourceAssetId, copies the source asset's file to the target asset's stored filename. Since that filename wasn't changing, its extension wasn't checked either. Together, a user could upload a file with an allowed extension containing server-side code, rename another asset to a name such as x.php, and have the uploaded file's contents written to x.php in the volume.\n\n\n\nPreconditions:\n\n  *  A user account with viewAssets, saveAssets and replaceFiles for a volume (plus the peer permissions if the assets were uploaded by someone else).\n  *  The volume's filesystem is served from a path where the web server executes the resulting file type, such as a Local filesystem inside the web root with PHP enabled for it.\n\n\nImpact\n\nA user with those asset permissions could run arbitrary code as the web server user, gaining control of the Craft installation. Volumes on remote storage, or local volumes the web server doesn't execute scripts from, are only exposed to files with disallowed extensions being stored, not executed.",
-      "severity": 8.8,
-      "fix_suggestion": "📦 受影响组件：craftcms cms\n🔓 漏洞类型：Unrestricted Upload of Dangerous File Type, CWE-915 (CWE-434, CWE-915)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
+      "id": "CVE-2026-163797",
+      "publishedDate": "2027-01-01T20:15:17.748Z",
+      "lastModifiedDate": "2027-01-01T20:15:17.748Z",
+      "description": "A security flaw has been discovered in mangoDataAi mango-Data up to 3d3caf12e5bd2bf92856d169ad313ef874535c14. This issue affects the function executeQuery of the file DataSourceServiceImpl.java of the component Data Source Query Endpoint. Performing a manipulation of the argument url results in deserialization. The attack is possible to be carried out remotely. The exploit has been released to the public and may be used for attacks. This product adopts a rolling release strategy to maintain continuous delivery. Therefore, version details for affected or updated releases cannot be specified. The project was informed of the problem early through an issue report but has not responded yet.",
+      "severity": 6.3,
+      "fix_suggestion": "📦 受影响组件：mangoDataAi mango-Data\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
       "references": [
         {
-          "url": "https://www.hckrt.com/hacktivity/HCKRT-WHFXPY",
+          "url": "https://vuldb.com/vuln/468418",
           "type": "reference"
         },
         {
-          "url": "https://github.com/craftcms/cms/releases/tag/5.12.5",
+          "url": "https://vuldb.com/vuln/468418/cti",
           "type": "reference"
         },
         {
-          "url": "https://github.com/craftcms/cms",
+          "url": "https://vuldb.com/cve/CVE-2026-163797",
           "type": "reference"
         },
         {
-          "url": "https://github.com/craftcms/cms/security/advisories/GHSA-9p3q-pccj-957r",
+          "url": "https://vuldb.com/submit/1174644",
+          "type": "reference"
+        },
+        {
+          "url": "https://github.com/mangoDataAi/mango-Data/issues/9",
+          "type": "poc"
+        },
+        {
+          "url": "https://github.com/mangoDataAi/mango-Data/",
           "type": "reference"
         }
       ],
       "affected": [
         {
-          "vendor": "craftcms",
-          "product": "cms",
-          "collectionURL": "https://packagist.org",
-          "packageName": "craftcms/cms",
+          "vendor": "mangoDataAi",
+          "product": "mango-Data",
           "versions": [
             {
-              "status": "affected",
-              "version": "5.0.0-beta.1",
-              "lessThan": "5.12.5",
-              "versionType": "semver"
-            },
-            {
-              "status": "affected",
-              "version": "6.0.0-beta.1",
-              "lessThan": "6.0.0-beta.3",
-              "versionType": "semver"
+              "version": "3d3caf12e5bd2bf92856d169ad313ef874535c14",
+              "status": "affected"
             }
           ],
-          "defaultStatus": "unaffected"
-        }
-      ],
-      "problemType": [
-        "CWE-434 Unrestricted upload of file with dangerous type",
-        "CWE-915 Improperly controlled modification of Dynamically-Determined object attributes"
-      ],
-      "cwe_ids": [
-        "CWE-434",
-        "CWE-915"
-      ]
-    },
-    {
-      "id": "CVE-2026-163945",
-      "publishedDate": "2027-01-01T17:10:29.153Z",
-      "lastModifiedDate": "2027-01-01T17:10:29.153Z",
-      "description": "Archery 1.13.0 before 1.14.1 contains a missing authorization vulnerability in offline_file_download() in sql/offlinedownload.py that allows authenticated users to download other workflows' exports by supplying the file_name parameter. Attackers who know or obtain another workflow's export file name can retrieve its offline query export, exposing query results from databases they cannot view.",
-      "severity": 5.3,
-      "fix_suggestion": "📦 受影响组件：hhyo Archery\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://github.com/hhyo/Archery/issues/3266",
-          "type": "reference"
-        },
-        {
-          "url": "https://github.com/hhyo/Archery/commit/567b0d93707bc7d3498bef045fb6b8d4b45f488e",
-          "type": "reference"
-        },
-        {
-          "url": "https://github.com/hhyo/Archery/releases/tag/v1.15.0",
-          "type": "reference"
-        },
-        {
-          "url": "https://github.com/hhyo/Archery/blob/v1.14.0/sql/offlinedownload.py#L367-L397",
-          "type": "reference"
-        },
-        {
-          "url": "https://www.vulncheck.com/advisories/CVE-2026-163945",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "vendor": "hhyo",
-          "product": "Archery",
-          "defaultStatus": "unaffected",
-          "versions": [
-            {
-              "version": "1.13.0",
-              "lessThan": "1.14.1",
-              "status": "affected",
-              "versionType": "semver"
-            }
+          "cpes": [
+            "cpe:2.3:a:mangodataai:mango-data:*:*:*:*:*:*:*:*"
           ],
-          "packageURL": "pkg:github/hhyo/Archery",
-          "repo": "https://github.com/hhyo/Archery"
-        }
-      ],
-      "problemType": [
-        "Authorization Bypass Through User-Controlled Key"
-      ]
-    },
-    {
-      "id": "CVE-2026-161593",
-      "publishedDate": "2027-01-01T17:01:35.894Z",
-      "lastModifiedDate": "2027-01-01T17:01:35.894Z",
-      "description": "Joomla Extension - lyzerslab.com - Unauthenticated bypass of the Shield protection in MuRu Guard Security Scanner extension 4.5.0-4.8.0 - The Shield system plugin decided from the GET and POST parameters, with GET taking precedence, whether a request was one of its own unblock requests, while Joomla routes the request with POST taking precedence. An unauthenticated visitor could put the unblock parameters in the query string and the real request in the POST body, so that the checks of the Shield (IP block list, brute-force, country, request pattern and SP Page Builder guard) were skipped for that request. The Pro editions are affected as well, up to 7.0.0 and, for Joomla 3, up to 4.0.0. Fixed in 4.8.1, Pro 7.0.1 and Pro for Joomla 3 4.0.1.",
-      "severity": "N/A",
-      "fix_suggestion": "📦 受影响组件：lyzerslab.com MuRu Guard Security Scanner extension for Joomla\n🔓 漏洞类型：CWE-444 (CWE-444)\n🛠️ 修复建议：\n1. 确认受影响的版本范围（见上方 Affected Products）\n2. 升级到厂商官方发布的最稳定安全版本\n3. 检查官方安全公告获取补丁链接\n4. 如无法立即升级，实施临时缓解措施：\n   - 网络层：WAF 规则 / IPS 签名 / 零信任策略\n   - 主机层：最小化暴露面 / 禁用危险功能 / 输入过滤\n5. 修复后使用 NVD / 厂商 PoC 验证修复有效性",
-      "references": [
-        {
-          "url": "https://store.lyzerslab.com/joomla-products/muru-guard-security-scanner",
-          "type": "reference"
-        },
-        {
-          "url": "https://lyzerslab.com/blog/muru-guard-security-update-7-0-1-please-update-now",
-          "type": "reference"
-        },
-        {
-          "url": "https://mysites.guru/blog/muru-guard-4-8-1-security-release/",
-          "type": "reference"
-        }
-      ],
-      "affected": [
-        {
-          "defaultStatus": "unaffected",
-          "product": "MuRu Guard Security Scanner extension for Joomla",
-          "vendor": "lyzerslab.com",
-          "versions": [
-            {
-              "status": "affected",
-              "version": "4.5.0-4.8.0"
-            }
+          "modules": [
+            "Data Source Query Endpoint"
           ]
         }
       ],
       "problemType": [
-        "CWE-444 Inconsistent Interpretation of HTTP Requests"
-      ],
-      "cwe_ids": [
-        "CWE-444"
+        "Deserialization",
+        "Improper Input Validation"
       ]
     }
   ]
